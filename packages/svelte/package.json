@@ -1,0 +1,65 @@
+{
+  "name": "@axion/svelte",
+  "version": "1.0.0",
+  "description": "SvelteKit adapter for Axion — type-safe routing with SvelteKit's goto and page store",
+  "author": "Axion Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/axion-js/axion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axion-js/axion.git",
+    "directory": "packages/svelte"
+  },
+  "bugs": {
+    "url": "https://github.com/axion-js/axion/issues"
+  },
+  "keywords": [
+    "routing",
+    "svelte",
+    "sveltekit",
+    "typescript",
+    "type-safe",
+    "navigation"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "@sveltejs/kit": "^1.0.0 || ^2.0.0",
+    "svelte": "^3.0.0 || ^4.0.0 || ^5.0.0"
+  },
+  "dependencies": {
+    "@axion/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/kit": "^2.0.0",
+    "svelte": "^4.2.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean --external '$app/navigation','$app/stores',svelte,svelte/store",
+    "test": "vitest run",
+    "dev": "tsup src/index.ts --format esm --dts --watch --external '$app/navigation','$app/stores',svelte,svelte/store"
+  }
+}

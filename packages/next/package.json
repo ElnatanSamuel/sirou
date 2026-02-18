@@ -1,0 +1,78 @@
+{
+  "name": "@axion/next",
+  "version": "1.0.0",
+  "description": "Next.js adapter for Axion — App Router, Pages Router, middleware, and server utilities",
+  "author": "Axion Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/axion-js/axion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axion-js/axion.git",
+    "directory": "packages/next"
+  },
+  "bugs": {
+    "url": "https://github.com/axion-js/axion/issues"
+  },
+  "keywords": [
+    "routing",
+    "next",
+    "nextjs",
+    "app-router",
+    "typescript",
+    "type-safe",
+    "navigation",
+    "middleware"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/server.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "next": "^13.0.0 || ^14.0.0 || ^15.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@axion/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "next": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx src/server.ts --format cjs,esm --dts --external react,react-dom,next",
+    "test": "vitest run",
+    "dev": "tsup src/index.tsx src/server.ts --format cjs,esm --dts --external react,react-dom,next --watch"
+  }
+}

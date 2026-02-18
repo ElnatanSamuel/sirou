@@ -1,0 +1,72 @@
+{
+  "name": "@axion/react-native",
+  "version": "1.0.0",
+  "description": "React Native adapter for Axion — type-safe navigation with React Navigation v6+",
+  "author": "Axion Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/axion-js/axion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axion-js/axion.git",
+    "directory": "packages/react-native"
+  },
+  "bugs": {
+    "url": "https://github.com/axion-js/axion/issues"
+  },
+  "keywords": [
+    "routing",
+    "react-native",
+    "react-navigation",
+    "typescript",
+    "type-safe",
+    "navigation",
+    "deep-linking",
+    "mobile"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "@react-navigation/native": "^6.0.0",
+    "react": "^18.0.0",
+    "react-native": "*"
+  },
+  "dependencies": {
+    "@axion/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@react-navigation/native": "^6.1.9",
+    "react": "^18.2.0",
+    "react-native": "^0.73.4",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "@types/react": "^18.2.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts --external react,react-native,@react-navigation/native",
+    "test": "vitest run",
+    "dev": "tsup src/index.tsx --format cjs,esm --dts --external react,react-native,@react-navigation/native --watch"
+  }
+}

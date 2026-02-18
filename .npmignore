@@ -1,0 +1,23 @@
+# Source files (not needed in published package)
+src/
+tests/
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Config files
+tsconfig.json
+tsconfig.*.json
+vitest.config.*
+.eslintrc*
+.prettierrc*
+
+# Build artifacts not in dist
+*.tsbuildinfo
+
+# Misc
+.DS_Store
+*.log
+
+examples

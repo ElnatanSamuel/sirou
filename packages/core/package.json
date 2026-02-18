@@ -1,0 +1,66 @@
+{
+  "name": "@axion/core",
+  "version": "1.0.0",
+  "description": "Universal type-safe route schema, Trie matcher, guard system, and data loaders",
+  "author": "Axion Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/axion-js/axion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axion-js/axion.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/axion-js/axion/issues"
+  },
+  "keywords": [
+    "routing",
+    "navigation",
+    "typescript",
+    "type-safe",
+    "universal",
+    "react",
+    "svelte",
+    "next",
+    "react-native",
+    "trie",
+    "guards",
+    "data-loader"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "test": "vitest run",
+    "test:types": "tsd",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "tsd": "^0.30.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  }
+}

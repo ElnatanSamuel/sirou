@@ -1,0 +1,20 @@
+name: axion_flutter
+description: Flutter adapter for Axion routing library. Wraps Navigator 2.0 and generates type-safe routes from JSON schema.
+version: 0.0.1
+homepage: https://github.com/axion/axion
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # path: ^1.8.0 # useful for generator if needed, but generator is usually dev_dependency or separate
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^2.0.0
+  build_runner: ^2.4.0
+  # json_serializable: ^6.7.0 # if we want to parse JSON in generator

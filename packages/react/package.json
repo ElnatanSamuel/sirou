@@ -1,0 +1,78 @@
+{
+  "name": "@axion/react",
+  "version": "1.0.0",
+  "description": "React adapter for Axion — type-safe routing hooks, components, and DevTools",
+  "author": "Axion Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/axion-js/axion#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axion-js/axion.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/axion-js/axion/issues"
+  },
+  "keywords": [
+    "routing",
+    "react",
+    "hooks",
+    "type-safe",
+    "navigation",
+    "typescript",
+    "react-router",
+    "devtools",
+    "data-loader"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.20.0"
+  },
+  "dependencies": {
+    "@axion/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^14.1.2",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.1.4",
+    "jsdom": "^28.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0",
+    "tsup": "^8.0.1",
+    "vitest": "^1.0.4"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts --external react,react-dom,react-router-dom",
+    "test": "vitest run",
+    "dev": "tsup src/index.tsx --format cjs,esm --dts --external react,react-dom,react-router-dom --watch"
+  }
+}
