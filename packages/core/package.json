@@ -1,6 +1,6 @@
 {
   "name": "@sirou/core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Universal type-safe route schema, Trie matcher, guard system, and data loaders",
   "author": "Sirou Contributors",
   "license": "MIT",

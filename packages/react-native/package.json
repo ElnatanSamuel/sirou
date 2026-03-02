@@ -1,6 +1,6 @@
 {
   "name": "@sirou/react-native",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "React Native adapter for Sirou — type-safe navigation with React Navigation v6+",
   "author": "Sirou Contributors",
   "license": "MIT",
@@ -53,7 +53,7 @@
     "react-native": "*"
   },
   "dependencies": {
-    "@sirou/core": "^1.0.0"
+    "@sirou/core": "^1.1.0"
   },
   "devDependencies": {
     "@react-navigation/native": "^6.1.9",

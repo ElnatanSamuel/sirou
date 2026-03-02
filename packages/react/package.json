@@ -1,6 +1,6 @@
 {
   "name": "@sirou/react",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "React adapter for Sirou — type-safe routing hooks, components, and DevTools",
   "author": "Sirou Contributors",
   "license": "MIT",
@@ -54,7 +54,7 @@
     "react-router-dom": "^6.20.0"
   },
   "dependencies": {
-    "@sirou/core": "^1.0.0"
+    "@sirou/core": "^1.1.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
