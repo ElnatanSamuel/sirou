@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/sirou-black.png" alt="Sirou" width="180" />
+</p>
+
 # Sirou
 
 > **Define routes once. Navigate everywhere.**
