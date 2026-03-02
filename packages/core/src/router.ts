@@ -28,7 +28,11 @@ export class SirouRouterCore<TConfig extends RouteConfig> {
   private loaderData: Map<string, any> = new Map();
   private history: RouteInfo[] = [];
 
-  constructor(config: TConfig, adapter: SirouAdapter) {
+  constructor(
+    config: TConfig,
+    adapter: SirouAdapter,
+    initialGuards: RouteGuard[] = [],
+  ) {
     this.config = config;
     this.adapter = adapter;
     this.trie = new RouteTrie();
@@ -37,36 +41,72 @@ export class SirouRouterCore<TConfig extends RouteConfig> {
     // Flatten and insert routes into trie and flatRoutesMap
     this.flattenAndInsert(config);
 
-    // Initial history entry and loader
-    const current = this.current();
-    if (current) {
-      this.history.push(current);
-      // Run initial loader if present
-      const route = this.flatRoutesMap.get(current.name);
-      if (route?.loader) {
-        route
-          .loader({
-            route: current.path,
-            params: current.params,
-            meta: current.meta,
-          })
-          .then((data) => {
-            this.loaderData.set(current.name, data);
-            // Notify to trigger re-renders with new data
-            this.notify(this.adapter.getCurrentLocation());
-          });
-      }
-    }
+    // Register initial guards
+    initialGuards.forEach((g) => this.registerGuard(g));
 
     // DevTools integration
     if (typeof window !== "undefined") {
       (window as any).__SIROU_ROUTER__ = this;
     }
 
-    // Subscribe to adapter changes to notify internal listeners
+    // Subscribe to adapter changes
     this.adapter.subscribe((location) => {
       this.notify(location);
     });
+  }
+
+  /**
+   * Initializes the router by checking guards and loaders for the initial route.
+   * This should be called once the router is fully configured and guards are registered.
+   */
+  async initialize(): Promise<void> {
+    const current = this.current();
+    if (!current) return;
+
+    const route = this.flatRoutesMap.get(current.name);
+    if (!route) return;
+
+    // Check guards for initial route
+    const guardResult = await this.executeGuards(route, current.params);
+    if (!guardResult.allowed) {
+      if (guardResult.redirect) {
+        return this.goUrl(guardResult.redirect, true);
+      }
+      // If blocked on initial load with no redirect, we might want to stay or show error
+      console.error(`Initial route blocked: ${guardResult.reason}`);
+    }
+
+    this.history.push(current);
+
+    // Run initial loader
+    if (route.loader) {
+      try {
+        const data = await route.loader({
+          route: current.path,
+          params: current.params,
+          meta: current.meta,
+        });
+        this.loaderData.set(current.name, data);
+        this.notify(this.adapter.getCurrentLocation());
+      } catch (e) {
+        console.error("Initial loader failed:", e);
+      }
+    }
+  }
+
+  /**
+   * Internal helper to handle URL-based navigation (mainly for redirects)
+   */
+  private async goUrl(url: string, replace = false): Promise<void> {
+    const match = this.trie.match(url);
+    if (match) {
+      // Internal redirect - treat as route-based navigation
+      return replace
+        ? this.replace(match.name, match.params)
+        : this.go(match.name, match.params);
+    }
+    // External or unhandled URL - pass directly to adapter
+    return replace ? this.adapter.replace(url) : this.adapter.navigate(url);
   }
 
   private flattenAndInsert(
@@ -96,12 +136,7 @@ export class SirouRouterCore<TConfig extends RouteConfig> {
     const guardResult = await this.executeGuards(route, params);
     if (!guardResult.allowed) {
       if (guardResult.redirect) {
-        return this.adapter.navigate(
-          guardResult.redirect,
-          undefined,
-          undefined,
-          undefined,
-        );
+        return this.goUrl(guardResult.redirect);
       }
       throw new Error(
         `Navigation blocked: ${guardResult.reason || "Unknown reason"}`,
@@ -130,12 +165,7 @@ export class SirouRouterCore<TConfig extends RouteConfig> {
     const guardResult = await this.executeGuards(route, params);
     if (!guardResult.allowed) {
       if (guardResult.redirect) {
-        return this.adapter.replace(
-          guardResult.redirect,
-          undefined,
-          undefined,
-          undefined,
-        );
+        return this.goUrl(guardResult.redirect, true);
       }
       throw new Error(
         `Navigation blocked: ${guardResult.reason || "Unknown reason"}`,

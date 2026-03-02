@@ -52,15 +52,20 @@ export function SirouRouterProvider<T extends RouteConfig>({
   // Create stable adapter and router instances
   const { adapter, router } = useMemo(() => {
     const adp = new ReactAdapter(navigate, location);
-    const r = new SirouRouterCore(config, adp);
-    guards.forEach((g) => r.registerGuard(g));
+    const r = new SirouRouterCore(config, adp, guards);
     return { adapter: adp, router: r as unknown as SirouRouter<T> };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config]); // Only recreate if config changes
 
   // Update the adapter reactively when React Router state changes
   useEffect(() => {
     adapter.setReactiveState(navigate, location);
   }, [navigate, location, adapter]);
+
+  // Handle initialization exactly once
+  useEffect(() => {
+    (router as any).initialize();
+  }, [router]);
 
   return (
     <RouterContext.Provider value={{ router, adapter }}>

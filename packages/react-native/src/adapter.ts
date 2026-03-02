@@ -18,9 +18,6 @@ export interface RNNavigation {
   addListener(type: string, callback: () => void): () => void;
 }
 
-/**
- * React Native adapter implementation
- */
 export class ReactNativeAdapter implements SirouAdapter {
   private navigation: RNNavigation;
 
@@ -28,18 +25,27 @@ export class ReactNativeAdapter implements SirouAdapter {
     this.navigation = navigation;
   }
 
+  /**
+   * Updates the underlying navigation object.
+   * Useful when the NavigationContainer re-renders and provides a new reference.
+   */
+  updateNavigation(navigation: RNNavigation) {
+    this.navigation = navigation;
+  }
+
   async navigate(
     url: string,
     options?: NavigationOptions,
     routeName?: string,
-    params?: any,
+    params?: Record<string, any>,
   ): Promise<void> {
     if (routeName) {
       this.navigation.navigate(routeName, params);
-    } else {
+    } else if (url.startsWith("/") || url.startsWith("http")) {
+      // Internal URL-to-routeName matching is now handled by SirouRouterCore.goUrl().
+      // If we reach here, it's likely an external link or a fallback.
       console.warn(
-        "ReactNativeAdapter: navigate called without routeName. URL:",
-        url,
+        `ReactNativeAdapter: Received raw URL "${url}". Internal navigation should provide a routeName.`,
       );
     }
   }
@@ -48,14 +54,13 @@ export class ReactNativeAdapter implements SirouAdapter {
     url: string,
     options?: NavigationOptions,
     routeName?: string,
-    params?: any,
+    params?: Record<string, any>,
   ): Promise<void> {
     if (routeName) {
       this.navigation.replace(routeName, params);
     } else {
       console.warn(
-        "ReactNativeAdapter: replace called without routeName. URL:",
-        url,
+        `ReactNativeAdapter: replace() requires a routeName for React Navigation compatibility. URL: ${url}`,
       );
     }
   }

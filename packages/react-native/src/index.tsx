@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useMemo, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useMemo,
+  ReactNode,
+  useEffect,
+  useState,
+} from "react";
 import {
   SirouRouter,
   SirouRouterCore,
@@ -7,18 +14,10 @@ import {
   RouteParamConfig,
   RouteGuard,
   DeepLinkGenerator,
+  RouteInfo,
 } from "@sirou/core";
 import { useNavigation } from "@react-navigation/native";
 import { ReactNativeAdapter, RNNavigation } from "./adapter.js";
-
-const RouterContext = createContext<any>(null);
-
-export interface SirouRouterProviderProps<T extends RouteConfig> {
-  config: T;
-  guards?: RouteGuard[];
-  children?: ReactNode;
-  linkingPrefixes?: string[];
-}
 
 /**
  * Helper to generate React Navigation linking config
@@ -31,16 +30,49 @@ export function generateSirouLinking<T extends RouteConfig>(
   return generator.generateReactNativeConfig(config, prefixes);
 }
 
+const RouterContext = createContext<{
+  router: SirouRouter<any>;
+  adapter: ReactNativeAdapter;
+} | null>(null);
+
+export interface SirouRouterProviderProps<T extends RouteConfig> {
+  config: T;
+  guards?: RouteGuard[];
+  children?: ReactNode;
+  linkingPrefixes?: string[];
+}
+
 /**
  * Sirou Router Provider for React Native
+ * This MUST be placed inside the NavigationContainer to access navigation state.
  */
 export function SirouRouterProvider<T extends RouteConfig>({
   config,
   guards = [],
   children,
 }: SirouRouterProviderProps<T>) {
+  const navigation = useNavigation<RNNavigation>();
+
+  // Create stable adapter and router instances
+  const { adapter, router } = useMemo(() => {
+    const adp = new ReactNativeAdapter(navigation);
+    const r = new SirouRouterCore(config, adp, guards);
+    return { adapter: adp, router: r as unknown as SirouRouter<T> };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config]); // Only recreate if config changes
+
+  // Update the adapter reactively if navigation reference changes
+  useEffect(() => {
+    adapter.updateNavigation(navigation);
+  }, [navigation, adapter]);
+
+  // Handle initialization exactly once
+  useEffect(() => {
+    (router as any).initialize();
+  }, [router]);
+
   return (
-    <RouterContext.Provider value={{ config, guards }}>
+    <RouterContext.Provider value={{ router, adapter }}>
       {children}
     </RouterContext.Provider>
   );
@@ -53,25 +85,27 @@ export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const context = useContext(RouterContext);
   if (!context) {
     throw new Error(
-      "useSirouRouter must be used within an SirouRouterProvider",
+      "useSirouRouter must be used within an SirouRouterProvider. Ensure the provider is INSIDE your NavigationContainer.",
     );
   }
+  return context.router;
+}
 
-  const navigation = useNavigation<RNNavigation>();
+/**
+ * Hook to access the current route info
+ */
+export function useSirouRoute(): RouteInfo | null {
+  const router = useSirouRouter();
+  const [current, setCurrent] = useState<RouteInfo | null>(router.current());
 
-  const adapter = useMemo(
-    () => new ReactNativeAdapter(navigation),
-    [navigation],
-  );
-  const router = useMemo(() => {
-    const r = new SirouRouterCore(context.config, adapter);
-    if (context.guards) {
-      context.guards.forEach((g: RouteGuard) => r.registerGuard(g));
-    }
-    return r;
-  }, [context.config, context.guards, adapter]);
+  useEffect(() => {
+    const unsubscribe = router.subscribe(() => {
+      setCurrent(router.current());
+    });
+    return unsubscribe;
+  }, [router]);
 
-  return router as unknown as SirouRouter<T>;
+  return current;
 }
 
 /**
@@ -81,11 +115,6 @@ export function useSirouParams<
   T extends RouteConfig,
   TRoute extends keyof T,
 >(): InferParams<T[TRoute]["params"]> {
-  const navigation = useNavigation<any>();
-  const state = navigation.getState();
-  const route = state?.routes[state.index];
+  const route = useSirouRoute();
   return (route?.params || {}) as InferParams<T[TRoute]["params"]>;
 }
-
-// Basic Link component structure - implementation would depend on UI library (Text, Touchable, etc)
-// For now, we export a headless hook or simple component logic

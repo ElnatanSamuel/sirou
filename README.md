@@ -183,7 +183,13 @@ router.registerGuard({
 
 ---
 
-## Documentation
+## Troubleshooting
+
+### Route Guards not firing?
+
+1. **Use `router.go()`**: Guards only execute when navigating via the Sirou router. If you use native components (like `navigation.navigate` in RN or `<a>` tags in React), Sirou cannot intercept the request.
+2. **Initial Route**: Sirou now protects the initial route upon app startup. Ensure your guards are registered before the first render.
+3. **Redirects**: If a guard redirects to a URL string (e.g., `return { allowed: false, redirect: '/login' }`), Sirou will automatically map this to the corresponding internal route name.
 
 ---
 
