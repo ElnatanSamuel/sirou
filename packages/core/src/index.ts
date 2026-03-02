@@ -1,5 +1,5 @@
-import { RouteConfig, AxionAdapter, AxionRouter } from "./types.js";
-import { AxionRouterCore } from "./router.js";
+import { RouteConfig, SirouAdapter, SirouRouter } from "./types.js";
+import { SirouRouterCore } from "./router.js";
 
 export * from "./types.js";
 export * from "./router.js";
@@ -21,7 +21,7 @@ export function defineRoutes<T extends RouteConfig>(config: T): T {
  */
 export function createRouter<T extends RouteConfig>(
   config: T,
-  adapter: AxionAdapter,
-): AxionRouter<T> {
-  return new AxionRouterCore(config, adapter) as unknown as AxionRouter<T>;
+  adapter: SirouAdapter,
+): SirouRouter<T> {
+  return new SirouRouterCore(config, adapter) as unknown as SirouRouter<T>;
 }

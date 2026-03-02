@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      "@axion/core": path.resolve(__dirname, "../core/dist/index.mjs"),
+      "@sirou/core": path.resolve(__dirname, "../core/dist/index.mjs"),
       "$app/navigation": path.resolve(
         __dirname,
         "tests/mocks/app-navigation.ts",

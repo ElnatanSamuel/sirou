@@ -38,8 +38,13 @@ Thumbs.db
 coverage/
 
 # Generated files (not source)
-axion-docs.html
+sirou-docs.html
 routes.json
 
 # Examples (not published)
 examples/
+
+.npmrc
+
+docs-formatter/
+docs/

@@ -1,72 +1,67 @@
-# Axion
+# Sirou
 
 > **Define routes once. Navigate everywhere.**
 
-Axion is a **universal, type-safe route management library** for the modern web and mobile ecosystem. Write your route schema once in TypeScript and get full type safety, automated navigation, and a consistent developer experience across React, Next.js, Svelte, React Native, and Flutter.
+Sirou is a **universal, type-safe routing engine** for the modern web and mobile ecosystem. Write your route schema once in TypeScript and get full type safety, automated navigation, and a consistent developer experience across React, Next.js, Svelte, and React Native.
 
-[![npm version](https://img.shields.io/npm/v/@axion/core.svg)](https://www.npmjs.com/package/@axion/core)
+[![npm version](https://img.shields.io/npm/v/@sirou/core.svg)](https://www.npmjs.com/package/@sirou/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/)
+[![Website](https://img.shields.io/badge/Website-sirou.vercel.app-black)](https://sirou.vercel.app)
 
 ---
 
-## Why Axion?
+## Why Sirou?
 
-In large applications, routing logic is scattered across multiple files, frameworks, and platforms. A typo in a route name causes a runtime crash, not a compile error. Axion solves this by making your entire routing system a **single source of truth**.
+In large-scale applications, routing logic grows fragmented across multiple files, frameworks, and platforms. A typo in a route name causes a runtime crash, not a compile error. Sirou solves this by making your entire routing system a **centralized, typed schema**.
 
-| Problem                                | Axion Solution                          |
-| -------------------------------------- | --------------------------------------- |
+| Problem                                | Sirou Solution                          |
+| :------------------------------------- | :-------------------------------------- |
 | Typos in route names crash at runtime  | TypeScript catches them at compile time |
-| Params are untyped `string`            | Full param type inference & validation  |
-| Different APIs for web vs. mobile      | One `router.go()` call works everywhere |
-| No visibility into navigation state    | Built-in DevTools panel                 |
+| Route params are untyped `string`      | Full param type inference & validation  |
+| Different navigation APIs per platform | One `router.go()` call works everywhere |
 | Data fetching is separate from routing | Integrated Data Loaders                 |
+| No visibility into navigation state    | Built-in DevTools panel                 |
 
 ---
 
 ## Features
 
-- 🛡️ **End-to-End Type Safety** — Catch routing errors at compile-time, not runtime
-- 🌍 **Universal** — React, Next.js, Svelte, React Native, Flutter — one schema
-- ⚡ **High-Performance Trie Matcher** — O(log n) route matching
-- 🚦 **Route Guards** — Async, composable authentication and authorization
-- 📦 **Data Loaders** — Fetch data before a route renders, integrated into the guard system
-- 🔍 **DevTools** — Real-time visual debugging panel for route state
-- 🧩 **Wildcard / 404 Routes** — Catch-all route support with priority matching
-- 📊 **Analytics Hooks** — Automated route change tracking
-- 🛠️ **Powerful CLI** — Scaffold, validate, export, and generate docs from the terminal
-- 📄 **Docs Generator** — `axion docs` creates an interactive HTML route reference portal
+- **End-to-End Type Safety** — Catch routing errors at compile-time, not runtime
+- **Universal** — React, Next.js, Svelte, React Native — one schema
+- **High-Performance Radix Trie** — O(log n) route matching at microscale latency
+- **Logic Guards** — Async, composable authentication and authorization
+- **Data Loaders** — Pre-fetch data before a route renders
+- **DevTools** — Real-time visual debugging panel for route state
+- **Wildcard / 404 Routes** — Catch-all route support with priority matching
+- **Analytics Hooks** — Automated route change tracking
+- **Breadcrumb Generation** — Automatic breadcrumb builder from route hierarchy
 
 ---
 
 ## Packages
 
-| Package                                          | Description                                    |
-| ------------------------------------------------ | ---------------------------------------------- |
-| [`@axion/core`](./packages/core)                 | Core engine, Trie matcher, type system, guards |
-| [`@axion/react`](./packages/react)               | React adapter, hooks, DevTools, Data Loaders   |
-| [`@axion/next`](./packages/next)                 | Next.js App Router & Pages Router adapter      |
-| [`@axion/svelte`](./packages/svelte)             | SvelteKit adapter                              |
-| [`@axion/react-native`](./packages/react-native) | React Navigation v6+ integration               |
-| [`@axion/cli`](./packages/cli)                   | CLI tool for init, validate, export, docs      |
-| `axion_flutter`                                  | Dart/Flutter bridge via JSON schema            |
+| Package                                          | Description                                          |
+| :----------------------------------------------- | :--------------------------------------------------- |
+| [`@sirou/core`](./packages/core)                 | Core engine, Radix Trie matcher, type system, guards |
+| [`@sirou/react`](./packages/react)               | React adapter, hooks, DevTools, Data Loaders         |
+| [`@sirou/nextjs`](./packages/nextjs)             | Next.js App Router & Middleware adapter              |
+| [`@sirou/svelte`](./packages/svelte)             | SvelteKit adapter with reactive stores               |
+| [`@sirou/react-native`](./packages/react-native) | React Navigation v6+ integration                     |
 
 ---
 
 ## Installation
 
 ```bash
-# Install the core package
-npm install @axion/core
+# Install the core engine
+npm install @sirou/core
 
 # Install the adapter for your platform
-npm install @axion/react        # React / Vite
-npm install @axion/next         # Next.js
-npm install @axion/svelte       # SvelteKit
-npm install @axion/react-native # React Native
-
-# Install the CLI globally
-npm install -g @axion/cli
+npm install @sirou/react           # React / Vite
+npm install @sirou/nextjs          # Next.js (App Router)
+npm install @sirou/svelte          # SvelteKit
+npm install @sirou/react-native    # React Native
 ```
 
 ---
@@ -77,7 +72,7 @@ npm install -g @axion/cli
 
 ```typescript
 // src/routes.ts
-import { defineRoutes } from "@axion/core";
+import { defineRoutes } from "@sirou/core";
 
 export const routes = defineRoutes({
   home: {
@@ -96,16 +91,16 @@ export const routes = defineRoutes({
       details: {
         path: "/:productId",
         params: { productId: "string" },
-        loader: async ({ params }) => {
-          const res = await fetch(`/api/products/${params.productId}`);
-          return res.json();
+        loaders: {
+          product: async ({ params }) => {
+            const res = await fetch(`/api/products/${params.productId}`);
+            return res.json();
+          },
         },
       },
     },
   },
-  notFound: {
-    path: "*",
-  },
+  notFound: { path: "*" },
 });
 ```
 
@@ -113,17 +108,16 @@ export const routes = defineRoutes({
 
 ```tsx
 // src/main.tsx
-import { BrowserRouter } from "react-router-dom";
-import { AxionRouterProvider } from "@axion/react";
+import { SirouProvider, createBrowserRouter } from "@sirou/react";
 import { routes } from "./routes";
+
+const router = createBrowserRouter(routes);
 
 function App() {
   return (
-    <BrowserRouter>
-      <AxionRouterProvider config={routes}>
-        <YourApp />
-      </AxionRouterProvider>
-    </BrowserRouter>
+    <SirouProvider router={router}>
+      <YourApp />
+    </SirouProvider>
   );
 }
 ```
@@ -131,16 +125,15 @@ function App() {
 ### 3. Navigate with Full Type Safety
 
 ```tsx
-import { useAxionRouter } from "@axion/react";
-import { routes } from "./routes";
+import { useSirouRouter } from "@sirou/react";
 
 function Nav() {
-  const router = useAxionRouter<typeof routes>();
+  const router = useSirouRouter();
 
   return (
     <nav>
       <button onClick={() => router.go("home")}>Home</button>
-      {/* TypeScript error if 'id' is missing or wrong type */}
+      {/* TypeScript error if 'id' is missing or of the wrong type */}
       <button onClick={() => router.go("user", { id: "abc123" })}>
         Profile
       </button>
@@ -152,11 +145,11 @@ function Nav() {
 ### 4. Access Pre-Fetched Data
 
 ```tsx
-import { useRouteData } from "@axion/react";
+import { useRouteData } from "@sirou/react";
 
 function ProductDetails() {
-  const product = useRouteData<{ name: string; price: string }>();
-  if (!product) return <p>Loading...</p>;
+  const { product } = useRouteData("products.details");
+
   return (
     <h1>
       {product.name} — {product.price}
@@ -172,15 +165,11 @@ function ProductDetails() {
 Guards are async functions that run before navigation. They can allow, block, or redirect.
 
 ```typescript
-import { createRouter } from "@axion/core";
-
-const router = createRouter(routes, adapter);
-
 router.registerGuard({
   name: "auth",
-  execute: async ({ route, meta }) => {
+  execute: async ({ meta }) => {
     const isLoggedIn = await checkSession();
-    if (!isLoggedIn) {
+    if (!isLoggedIn && meta.requiresAuth) {
       return { allowed: false, redirect: "/login" };
     }
     return { allowed: true };
@@ -190,37 +179,7 @@ router.registerGuard({
 
 ---
 
-## CLI
-
-```bash
-# Scaffold a new project
-axion init
-
-# Validate your route schema
-axion validate --file src/routes.ts
-
-# Export schema to JSON (for Flutter/native bridges)
-axion export --output routes.json
-
-# Generate an interactive HTML docs portal
-axion docs --output axion-docs.html
-```
-
----
-
 ## Documentation
-
-Full documentation is available in the [`docs/`](./docs) directory:
-
-- [Getting Started](./docs/getting-started.md)
-- [Core Concepts](./docs/core-concepts.md)
-- [API Reference](./docs/api-reference.md)
-- [Route Guards](./docs/guards.md)
-- [Data Loaders](./docs/data-loaders.md)
-- [Adapters](./docs/adapters.md)
-- [CLI Reference](./docs/cli.md)
-- [Advanced Patterns](./docs/advanced.md)
-- [Migrating from React Router](./docs/migration.md)
 
 ---
 
@@ -230,6 +189,14 @@ Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and 
 
 ---
 
+## Community
+
+- 🌐 Website: [sirou.vercel.app](https://sirou.vercel.app)
+- 📧 Contact: [elnatansamuel25@gmail.com](mailto:elnatansamuel25@gmail.com)
+- 🐛 Issues: [GitHub Issues](https://github.com/ElnatanSamuel/sirou/issues)
+
+---
+
 ## License
 
-MIT © Axion Contributors
+MIT © Sirou Contributors

@@ -9,11 +9,11 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@axion/core": path.resolve(__dirname, "../core/src/index.ts"),
+      "@sirou/core": path.resolve(__dirname, "../core/src/index.ts"),
     },
   },
   ssr: {
-    noExternal: ["@axion/core"],
+    noExternal: ["@sirou/core"],
   },
   test: {
     environment: "jsdom",

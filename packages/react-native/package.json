@@ -1,17 +1,17 @@
 {
-  "name": "@axion/react-native",
+  "name": "@sirou/react-native",
   "version": "1.0.0",
-  "description": "React Native adapter for Axion — type-safe navigation with React Navigation v6+",
-  "author": "Axion Contributors",
+  "description": "React Native adapter for Sirou — type-safe navigation with React Navigation v6+",
+  "author": "Sirou Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/axion-js/axion#readme",
+  "homepage": "https://github.com/sirou-js/sirou#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axion-js/axion.git",
+    "url": "https://github.com/sirou-js/sirou.git",
     "directory": "packages/react-native"
   },
   "bugs": {
-    "url": "https://github.com/axion-js/axion/issues"
+    "url": "https://github.com/sirou-js/sirou/issues"
   },
   "keywords": [
     "routing",
@@ -53,7 +53,7 @@
     "react-native": "*"
   },
   "dependencies": {
-    "@axion/core": "^1.0.0"
+    "@sirou/core": "^1.0.0"
   },
   "devDependencies": {
     "@react-navigation/native": "^6.1.9",

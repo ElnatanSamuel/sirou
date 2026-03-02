@@ -2,15 +2,15 @@ import React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import { defineRoutes } from "@axion/core";
+import { defineRoutes } from "@sirou/core";
 import {
-  AxionRouterProvider,
-  useAxionRouter,
-  AxionLink,
-  useAxionParams,
+  SirouRouterProvider,
+  useSirouRouter,
+  SirouLink,
+  useSirouParams,
 } from "../src/index.js";
 
-describe("Axion React Adapter", () => {
+describe("Sirou React Adapter", () => {
   const routes = defineRoutes({
     home: { path: "/" },
     user: {
@@ -20,13 +20,13 @@ describe("Axion React Adapter", () => {
   });
 
   const Home = () => {
-    const router = useAxionRouter();
+    const router = useSirouRouter();
     return (
       <div>
         <h1>Home</h1>
-        <AxionLink to="user" params={{ id: "123" }}>
+        <SirouLink to="user" params={{ id: "123" }}>
           Go to Profile
-        </AxionLink>
+        </SirouLink>
         <button onClick={() => router.go("user", { id: "456" })}>
           Navigate Programmatically
         </button>
@@ -35,16 +35,16 @@ describe("Axion React Adapter", () => {
   };
 
   const UserProfile = () => {
-    const { id } = useAxionParams<typeof routes, "user">();
+    const { id } = useSirouParams<typeof routes, "user">();
     return <div>User: {id}</div>;
   };
 
-  it("should render AxionLink with correct href", () => {
+  it("should render SirouLink with correct href", () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
-        <AxionRouterProvider config={routes}>
+        <SirouRouterProvider config={routes}>
           <Home />
-        </AxionRouterProvider>
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 
@@ -52,15 +52,15 @@ describe("Axion React Adapter", () => {
     expect(link.getAttribute("href")).toBe("/user/123");
   });
 
-  it("should navigate programmatically using useAxionRouter", async () => {
+  it("should navigate programmatically using useSirouRouter", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
-        <AxionRouterProvider config={routes}>
+        <SirouRouterProvider config={routes}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/user/:id" element={<UserProfile />} />
           </Routes>
-        </AxionRouterProvider>
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 

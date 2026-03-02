@@ -1,11 +1,11 @@
-# @axion/core
+# @sirou/core
 
-The engine room of Axion. This package provides the route schema definition, Trie-based matcher, universal router interface, guard system, data loaders, and all shared TypeScript types.
+The engine room of Sirou. This package provides the route schema definition, Trie-based matcher, universal router interface, guard system, data loaders, and all shared TypeScript types.
 
 ## Installation
 
 ```bash
-npm install @axion/core
+npm install @sirou/core
 ```
 
 ---
@@ -17,7 +17,7 @@ npm install @axion/core
 An identity function that provides full TypeScript inference for your route configuration. Always wrap your routes object with this.
 
 ```typescript
-import { defineRoutes } from "@axion/core";
+import { defineRoutes } from "@sirou/core";
 
 export const routes = defineRoutes({
   home: { path: "/" },
@@ -49,19 +49,19 @@ export const routes = defineRoutes({
 
 ### `createRouter(config, adapter)`
 
-Creates a platform-agnostic router instance. In most cases you'll use an adapter-specific factory (e.g., `AxionRouterProvider` in React), but you can use this directly.
+Creates a platform-agnostic router instance. In most cases you'll use an adapter-specific factory (e.g., `SirouRouterProvider` in React), but you can use this directly.
 
 ```typescript
-import { createRouter } from "@axion/core";
+import { createRouter } from "@sirou/core";
 
 const router = createRouter(routes, myAdapter);
 ```
 
 ---
 
-### `AxionRouter` Interface
+### `SirouRouter` Interface
 
-All Axion routers implement this interface:
+All Sirou routers implement this interface:
 
 | Method                            | Description                                            |
 | --------------------------------- | ------------------------------------------------------ |
@@ -182,7 +182,7 @@ const routes = defineRoutes({
 Validates a route config at runtime. Useful in CLI tools or dynamic configs.
 
 ```typescript
-import { SchemaValidator } from "@axion/core";
+import { SchemaValidator } from "@sirou/core";
 
 const validator = new SchemaValidator();
 const result = validator.validate(routes);
@@ -205,7 +205,7 @@ if (!result.valid) {
 Serializes a route config to a plain JSON object. Used by the CLI `export` command and the Flutter bridge.
 
 ```typescript
-import { JSONExporter } from "@axion/core";
+import { JSONExporter } from "@sirou/core";
 
 const exporter = new JSONExporter();
 const json = exporter.export(routes);
@@ -219,7 +219,7 @@ fs.writeFileSync("routes.json", JSON.stringify(json, null, 2));
 Builds URLs from a route definition and params object. Handles param interpolation.
 
 ```typescript
-import { URLBuilder } from "@axion/core";
+import { URLBuilder } from "@sirou/core";
 
 const builder = new URLBuilder();
 const url = builder.build({ path: "/user/:id" }, { id: "42" });

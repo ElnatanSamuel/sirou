@@ -170,7 +170,7 @@ export type NavigationOptions = {
   shallow?: boolean;
 };
 
-export interface AxionRouter<TConfig extends RouteConfig> {
+export interface SirouRouter<TConfig extends RouteConfig> {
   go<TRoute extends keyof FlatRouteMap<TConfig>>(
     route: TRoute,
     ...params: ParamsFromRoute<FlatRouteMap<TConfig>[TRoute]>
@@ -202,7 +202,7 @@ export interface AxionRouter<TConfig extends RouteConfig> {
   ): Promise<GuardResult>;
 }
 
-export interface AxionAdapter {
+export interface SirouAdapter {
   navigate(
     url: string,
     options?: NavigationOptions,

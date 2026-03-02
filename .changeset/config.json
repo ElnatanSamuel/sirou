@@ -5,12 +5,12 @@
   "fixed": [],
   "linked": [
     [
-      "@axion/core",
-      "@axion/react",
-      "@axion/next",
-      "@axion/svelte",
-      "@axion/react-native",
-      "@axion/cli"
+      "@sirou/core",
+      "@sirou/react",
+      "@sirou/next",
+      "@sirou/svelte",
+      "@sirou/react-native",
+      "@sirou/cli"
     ]
   ],
   "access": "public",

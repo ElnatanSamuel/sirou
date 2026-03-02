@@ -3,14 +3,14 @@ import React, { useEffect } from "react";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import {
-  AxionRouterProvider,
-  useAxionRouter,
+  SirouRouterProvider,
+  useSirouRouter,
   useRouteTitle,
   useRouteAnalytics,
   useBreadcrumbs,
-  AxionDevTools,
+  SirouDevTools,
 } from "../src/index.js";
-import { defineRoutes } from "@axion/core";
+import { defineRoutes } from "@sirou/core";
 
 const routes = defineRoutes({
   home: {
@@ -58,11 +58,11 @@ describe("React Advanced Features", () => {
   it("should update document title using useRouteTitle", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
-        <AxionRouterProvider config={routes}>
+        <SirouRouterProvider config={routes}>
           <Routes>
             <Route path="/" element={<TitleComp />} />
           </Routes>
-        </AxionRouterProvider>
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 
@@ -73,11 +73,11 @@ describe("React Advanced Features", () => {
     const track = vi.fn();
     render(
       <MemoryRouter initialEntries={["/"]}>
-        <AxionRouterProvider config={routes}>
+        <SirouRouterProvider config={routes}>
           <Routes>
             <Route path="/" element={<AnalyticsComp onTrack={track} />} />
           </Routes>
-        </AxionRouterProvider>
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 
@@ -92,11 +92,11 @@ describe("React Advanced Features", () => {
   it("should generate breadcrumbs using useBreadcrumbs", () => {
     render(
       <MemoryRouter initialEntries={["/settings/profile"]}>
-        <AxionRouterProvider config={routes}>
+        <SirouRouterProvider config={routes}>
           <Routes>
             <Route path="/settings/profile" element={<BreadcrumbsComp />} />
           </Routes>
-        </AxionRouterProvider>
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 
@@ -111,16 +111,16 @@ describe("React Advanced Features", () => {
 
     render(
       <MemoryRouter initialEntries={["/"]}>
-        <AxionRouterProvider config={routes}>
-          <AxionDevTools />
-        </AxionRouterProvider>
+        <SirouRouterProvider config={routes}>
+          <SirouDevTools />
+        </SirouRouterProvider>
       </MemoryRouter>,
     );
 
-    const trigger = screen.getByRole("button", { name: /axion devtools/i });
+    const trigger = screen.getByRole("button", { name: /sirou devtools/i });
     await user.click(trigger);
 
-    expect(screen.getByText("Axion DevTools")).toBeInTheDocument();
+    expect(screen.getByText("Sirou DevTools")).toBeInTheDocument();
     expect(screen.getByText("home")).toBeInTheDocument();
 
     const close = screen.getByText("×");

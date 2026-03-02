@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { defineRoutes } from "@axion/core";
-import { buildUrl, createAxionMiddleware } from "../src/server.js";
+import { defineRoutes } from "@sirou/core";
+import { buildUrl, createSirouMiddleware } from "../src/server.js";
 
-describe("Axion Next.js Server Utilities", () => {
+describe("Sirou Next.js Server Utilities", () => {
   const routes = defineRoutes({
     home: { path: "/" },
     user: {
@@ -27,9 +27,9 @@ describe("Axion Next.js Server Utilities", () => {
     });
   });
 
-  describe("createAxionMiddleware", () => {
+  describe("createSirouMiddleware", () => {
     it("should return a function", () => {
-      const middleware = createAxionMiddleware(routes, []);
+      const middleware = createSirouMiddleware(routes, []);
       expect(typeof middleware).toBe("function");
     });
 

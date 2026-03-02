@@ -1,17 +1,17 @@
 {
-  "name": "@axion/react",
+  "name": "@sirou/react",
   "version": "1.0.0",
-  "description": "React adapter for Axion — type-safe routing hooks, components, and DevTools",
-  "author": "Axion Contributors",
+  "description": "React adapter for Sirou — type-safe routing hooks, components, and DevTools",
+  "author": "Sirou Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/axion-js/axion#readme",
+  "homepage": "https://github.com/sirou-js/sirou#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axion-js/axion.git",
+    "url": "https://github.com/sirou-js/sirou.git",
     "directory": "packages/react"
   },
   "bugs": {
-    "url": "https://github.com/axion-js/axion/issues"
+    "url": "https://github.com/sirou-js/sirou/issues"
   },
   "keywords": [
     "routing",
@@ -54,7 +54,7 @@
     "react-router-dom": "^6.20.0"
   },
   "dependencies": {
-    "@axion/core": "^1.0.0"
+    "@sirou/core": "^1.0.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",

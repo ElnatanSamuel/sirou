@@ -1,11 +1,11 @@
-# @axion/svelte
+# @sirou/svelte
 
-The SvelteKit adapter for Axion. Integrates with SvelteKit's `goto` and `page` store to provide type-safe routing in Svelte applications.
+The SvelteKit adapter for Sirou. Integrates with SvelteKit's `goto` and `page` store to provide type-safe routing in Svelte applications.
 
 ## Installation
 
 ```bash
-npm install @axion/svelte @axion/core
+npm install @sirou/svelte @sirou/core
 ```
 
 ---
@@ -14,19 +14,19 @@ npm install @axion/svelte @axion/core
 
 ```typescript
 // src/lib/router.ts
-import { createAxionSvelteRouter } from "@axion/svelte";
+import { createSirouSvelteRouter } from "@sirou/svelte";
 import { routes } from "./routes";
 
-export const router = createAxionSvelteRouter(routes);
+export const router = createSirouSvelteRouter(routes);
 ```
 
 ```svelte
 <!-- src/routes/+layout.svelte -->
 <script>
-  import { setupAxionGuards } from '@axion/svelte';
+  import { setupSirouGuards } from '@sirou/svelte';
   import { router } from '$lib/router';
 
-  setupAxionGuards(router, {
+  setupSirouGuards(router, {
     auth: async ({ meta }) => {
       const session = await getSession();
       if (!session && meta?.requiresAuth) {
@@ -44,23 +44,23 @@ export const router = createAxionSvelteRouter(routes);
 
 ## API Reference
 
-### `createAxionSvelteRouter(config)`
+### `createSirouSvelteRouter(config)`
 
-Creates an Axion router instance backed by SvelteKit's `goto` and `page` store.
+Creates an Sirou router instance backed by SvelteKit's `goto` and `page` store.
 
 ```typescript
-import { createAxionSvelteRouter } from "@axion/svelte";
-const router = createAxionSvelteRouter(routes);
+import { createSirouSvelteRouter } from "@sirou/svelte";
+const router = createSirouSvelteRouter(routes);
 ```
 
 ---
 
-### `setupAxionGuards(router, guards)`
+### `setupSirouGuards(router, guards)`
 
 Registers named guards on the router.
 
 ```typescript
-setupAxionGuards(router, {
+setupSirouGuards(router, {
   auth: async (context) => {
     // ...
     return { allowed: true };
@@ -86,14 +86,14 @@ setupAxionGuards(router, {
 
 ---
 
-### `useAxionSvelteRoute()`
+### `useSirouSvelteRoute()`
 
 A Svelte store that reactively tracks the current route.
 
 ```svelte
 <script>
-  import { useAxionSvelteRoute } from '@axion/svelte';
-  const currentRoute = useAxionSvelteRoute();
+  import { useSirouSvelteRoute } from '@sirou/svelte';
+  const currentRoute = useSirouSvelteRoute();
 </script>
 
 <p>Current: {$currentRoute?.name}</p>

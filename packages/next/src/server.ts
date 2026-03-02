@@ -5,7 +5,7 @@ import {
   InferParams,
   RouteGuard,
   RouteParamConfig,
-} from "@axion/core";
+} from "@sirou/core";
 
 /**
  * Build URL in Server Components or Middleware
@@ -36,7 +36,7 @@ export function buildUrl<T extends RouteConfig, TRoute extends keyof T>(
 /**
  * Middleware utility for server-side guard execution
  */
-export function createAxionMiddleware<T extends RouteConfig>(
+export function createSirouMiddleware<T extends RouteConfig>(
   config: T,
   guards: RouteGuard[],
 ) {

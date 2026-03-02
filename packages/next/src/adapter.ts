@@ -1,10 +1,10 @@
 import {
-  AxionAdapter,
+  SirouAdapter,
   NavigationOptions,
   Location,
   LocationListener,
   Unsubscribe,
-} from "@axion/core";
+} from "@sirou/core";
 
 /**
  * Next.js Router type from next/navigation
@@ -21,7 +21,7 @@ export interface NextRouter {
 /**
  * Next.js adapter implementation
  */
-export class NextAdapter implements AxionAdapter {
+export class NextAdapter implements SirouAdapter {
   private router: NextRouter;
   private pathname: string;
 

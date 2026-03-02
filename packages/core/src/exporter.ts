@@ -20,13 +20,13 @@ export type JSONRoute = {
   guards: string[];
 };
 
-export type AxionRoutesJSON = {
+export type SirouRoutesJSON = {
   version: string;
   routes: JSONRoute[];
 };
 
 export class JSONExporter {
-  export(config: RouteConfig): AxionRoutesJSON {
+  export(config: RouteConfig): SirouRoutesJSON {
     return {
       version: "1.0.0",
       routes: this.buildJSONRoutes(config),

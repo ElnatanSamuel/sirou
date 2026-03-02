@@ -1,9 +1,9 @@
-library axion_flutter;
+library sirou_flutter;
 
 import 'package:flutter/widgets.dart';
 
 /// Param type enum to match Core
-enum AxionParamType {
+enum SirouParamType {
   string,
   number,
   boolean,
@@ -11,12 +11,12 @@ enum AxionParamType {
 }
 
 /// Metadata for a route parameter
-class AxionParam {
+class SirouParam {
   final String name;
-  final AxionParamType type;
+  final SirouParamType type;
   final bool optional;
 
-  const AxionParam({
+  const SirouParam({
     required this.name,
     required this.type,
     this.optional = false,
@@ -24,12 +24,12 @@ class AxionParam {
 }
 
 /// Base class for a Route definition
-class AxionRoute {
+class SirouRoute {
   final String name;
   final String path;
-  final List<AxionParam> params;
+  final List<SirouParam> params;
 
-  const AxionRoute({
+  const SirouRoute({
     required this.name,
     required this.path,
     this.params = const [],
@@ -49,17 +49,17 @@ class AxionRoute {
 
 /// Router delegate wrapper (Simplified for Phase 6)
 /// In a real app, this would integrate with RouterDelegate
-class AxionRouter {
+class SirouRouter {
   final NavigatorState _navigator;
 
-  AxionRouter(this._navigator);
+  SirouRouter(this._navigator);
 
-  Future<void> go(AxionRoute route, {Map<String, dynamic>? params}) {
+  Future<void> go(SirouRoute route, {Map<String, dynamic>? params}) {
     final path = route.buildPath(params);
     return _navigator.pushNamed(path);
   }
 
-  Future<void> replace(AxionRoute route, {Map<String, dynamic>? params}) {
+  Future<void> replace(SirouRoute route, {Map<String, dynamic>? params}) {
     final path = route.buildPath(params);
     return _navigator.pushReplacementNamed(path);
   }

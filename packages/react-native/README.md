@@ -1,11 +1,11 @@
-# @axion/react-native
+# @sirou/react-native
 
-The React Native adapter for Axion. Integrates with **React Navigation v6+** to provide type-safe navigation, deep linking, and a consistent routing API across web and mobile.
+The React Native adapter for Sirou. Integrates with **React Navigation v6+** to provide type-safe navigation, deep linking, and a consistent routing API across web and mobile.
 
 ## Installation
 
 ```bash
-npm install @axion/react-native @axion/core @react-navigation/native @react-navigation/stack
+npm install @sirou/react-native @sirou/core @react-navigation/native @react-navigation/stack
 ```
 
 ---
@@ -14,24 +14,24 @@ npm install @axion/react-native @axion/core @react-navigation/native @react-navi
 
 ```typescript
 // src/router.ts
-import { createAxionNativeRouter } from "@axion/react-native";
+import { createSirouNativeRouter } from "@sirou/react-native";
 import { routes } from "./routes";
 
-export const router = createAxionNativeRouter(routes);
+export const router = createSirouNativeRouter(routes);
 ```
 
 ```tsx
 // App.tsx
 import { NavigationContainer } from "@react-navigation/native";
-import { AxionNativeProvider } from "@axion/react-native";
+import { SirouNativeProvider } from "@sirou/react-native";
 import { router } from "./router";
 
 export default function App() {
   return (
     <NavigationContainer>
-      <AxionNativeProvider router={router}>
+      <SirouNativeProvider router={router}>
         <RootNavigator />
-      </AxionNativeProvider>
+      </SirouNativeProvider>
     </NavigationContainer>
   );
 }
@@ -41,38 +41,38 @@ export default function App() {
 
 ## API Reference
 
-### `createAxionNativeRouter(config)`
+### `createSirouNativeRouter(config)`
 
-Creates an Axion router instance backed by React Navigation.
+Creates an Sirou router instance backed by React Navigation.
 
 ```typescript
-const router = createAxionNativeRouter(routes);
+const router = createSirouNativeRouter(routes);
 ```
 
 ---
 
-### `useAxionNativeRouter()`
+### `useSirouNativeRouter()`
 
 Returns the router instance in any component.
 
 ```tsx
-import { useAxionNativeRouter } from "@axion/react-native";
+import { useSirouNativeRouter } from "@sirou/react-native";
 
-const router = useAxionNativeRouter<typeof routes>();
+const router = useSirouNativeRouter<typeof routes>();
 router.go("profile", { id: "user123" });
 ```
 
 ---
 
-### `useAxionParams(routeName)`
+### `useSirouParams(routeName)`
 
 Returns typed params for the current screen.
 
 ```tsx
-import { useAxionParams } from "@axion/react-native";
+import { useSirouParams } from "@sirou/react-native";
 
 function ProfileScreen() {
-  const { id } = useAxionParams("profile");
+  const { id } = useSirouParams("profile");
   return <Text>User: {id}</Text>;
 }
 ```
@@ -84,7 +84,7 @@ function ProfileScreen() {
 Automatically generates a React Navigation `linking` configuration from your route schema. This enables deep linking without manual configuration.
 
 ```typescript
-import { generateDeepLinkConfig } from '@axion/react-native';
+import { generateDeepLinkConfig } from '@sirou/react-native';
 import { routes } from './routes';
 
 const linking = {

@@ -3,14 +3,14 @@ import 'dart:io';
 
 void main(List<String> args) {
   if (args.isEmpty) {
-    print('Usage: axion_flutter generate <input.json> --output <output.dart>');
+    print('Usage: sirou_flutter generate <input.json> --output <output.dart>');
     exit(1);
   }
 
   final command = args[0];
   if (command == 'generate') {
     if (args.length < 3) {
-      print('Usage: axion_flutter generate <input.json> --output <output.dart>');
+      print('Usage: sirou_flutter generate <input.json> --output <output.dart>');
       exit(1);
     }
     final inputPath = args[1];
@@ -42,16 +42,16 @@ void generate(String inputPath, String outputPath) {
   final buffer = StringBuffer();
   buffer.writeln('// AUTO-GENERATED - DO NOT EDIT');
   buffer.writeln();
-  buffer.writeln("import 'package:axion_flutter/axion_flutter.dart';");
+  buffer.writeln("import 'package:sirou_flutter/sirou_flutter.dart';");
   buffer.writeln();
-  buffer.writeln('class AxionRoutes {');
+  buffer.writeln('class SirouRoutes {');
 
   for (final route in routes) {
     final name = route['name'] as String;
     final path = route['path'] as String;
     final params = route['params'] as List<dynamic>;
 
-    buffer.writeln('  static const $name = AxionRoute(');
+    buffer.writeln('  static const $name = SirouRoute(');
     buffer.writeln("    name: '$name',");
     buffer.writeln("    path: '$path',");
     
@@ -61,9 +61,9 @@ void generate(String inputPath, String outputPath) {
         final pName = param['name'];
         final pType = param['type'];
         // Map string type to enum
-        final enumType = 'AxionParamType.$pType'; 
+        final enumType = 'SirouParamType.$pType'; 
         final isOptional = param['optional'] as bool? ?? false;
-        buffer.writeln("      AxionParam(name: '$pName', type: $enumType, optional: $isOptional),");
+        buffer.writeln("      SirouParam(name: '$pName', type: $enumType, optional: $isOptional),");
       }
       buffer.writeln('    ],');
     } else {

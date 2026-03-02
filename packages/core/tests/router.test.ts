@@ -2,11 +2,11 @@ import { describe, it, expect, vi } from "vitest";
 import {
   defineRoutes,
   createRouter,
-  AxionAdapter,
+  SirouAdapter,
   RouteGuard,
 } from "../src/index.js";
 
-describe("Axion Router Core", () => {
+describe("Sirou Router Core", () => {
   const routes = defineRoutes({
     home: {
       path: "/",
@@ -31,7 +31,7 @@ describe("Axion Router Core", () => {
     },
   });
 
-  const createMockAdapter = (initialPath = "/"): AxionAdapter => ({
+  const createMockAdapter = (initialPath = "/"): SirouAdapter => ({
     navigate: vi.fn().mockResolvedValue(undefined),
     replace: vi.fn().mockResolvedValue(undefined),
     back: vi.fn().mockResolvedValue(undefined),

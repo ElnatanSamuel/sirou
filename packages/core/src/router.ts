@@ -9,17 +9,17 @@ import {
   ParamType,
   RouteParamConfig,
   RouteMeta,
-  AxionAdapter,
-  AxionRouter,
+  SirouAdapter,
+  SirouRouter,
   Location,
   Unsubscribe,
 } from "./types.js";
 import { RouteTrie } from "./matcher.js";
 import { URLBuilder } from "./builder.js";
 
-export class AxionRouterCore<TConfig extends RouteConfig> {
+export class SirouRouterCore<TConfig extends RouteConfig> {
   private config: TConfig;
-  private adapter: AxionAdapter;
+  private adapter: SirouAdapter;
   private trie: RouteTrie;
   private builder: URLBuilder;
   private guards: Map<string, RouteGuard> = new Map();
@@ -28,7 +28,7 @@ export class AxionRouterCore<TConfig extends RouteConfig> {
   private loaderData: Map<string, any> = new Map();
   private history: RouteInfo[] = [];
 
-  constructor(config: TConfig, adapter: AxionAdapter) {
+  constructor(config: TConfig, adapter: SirouAdapter) {
     this.config = config;
     this.adapter = adapter;
     this.trie = new RouteTrie();
@@ -60,7 +60,7 @@ export class AxionRouterCore<TConfig extends RouteConfig> {
 
     // DevTools integration
     if (typeof window !== "undefined") {
-      (window as any).__AXION_ROUTER__ = this;
+      (window as any).__SIROU_ROUTER__ = this;
     }
 
     // Subscribe to adapter changes to notify internal listeners

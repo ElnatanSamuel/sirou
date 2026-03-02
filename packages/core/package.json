@@ -1,17 +1,17 @@
 {
-  "name": "@axion/core",
+  "name": "@sirou/core",
   "version": "1.0.0",
   "description": "Universal type-safe route schema, Trie matcher, guard system, and data loaders",
-  "author": "Axion Contributors",
+  "author": "Sirou Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/axion-js/axion#readme",
+  "homepage": "https://github.com/sirou-js/sirou#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axion-js/axion.git",
+    "url": "https://github.com/sirou-js/sirou.git",
     "directory": "packages/core"
   },
   "bugs": {
-    "url": "https://github.com/axion-js/axion/issues"
+    "url": "https://github.com/sirou-js/sirou/issues"
   },
   "keywords": [
     "routing",

@@ -1,17 +1,17 @@
 {
-  "name": "@axion/next",
+  "name": "@sirou/next",
   "version": "1.0.0",
-  "description": "Next.js adapter for Axion — App Router, Pages Router, middleware, and server utilities",
-  "author": "Axion Contributors",
+  "description": "Next.js adapter for Sirou — App Router, Pages Router, middleware, and server utilities",
+  "author": "Sirou Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/axion-js/axion#readme",
+  "homepage": "https://github.com/sirou-js/sirou#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axion-js/axion.git",
+    "url": "https://github.com/sirou-js/sirou.git",
     "directory": "packages/next"
   },
   "bugs": {
-    "url": "https://github.com/axion-js/axion/issues"
+    "url": "https://github.com/sirou-js/sirou/issues"
   },
   "keywords": [
     "routing",
@@ -58,7 +58,7 @@
     "react-dom": "^18.0.0"
   },
   "dependencies": {
-    "@axion/core": "^1.0.0"
+    "@sirou/core": "^1.0.0"
   },
   "devDependencies": {
     "next": "^14.1.0",

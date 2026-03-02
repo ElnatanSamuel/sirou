@@ -1,17 +1,17 @@
 {
-  "name": "@axion/svelte",
+  "name": "@sirou/svelte",
   "version": "1.0.0",
-  "description": "SvelteKit adapter for Axion — type-safe routing with SvelteKit's goto and page store",
-  "author": "Axion Contributors",
+  "description": "SvelteKit adapter for Sirou — type-safe routing with SvelteKit's goto and page store",
+  "author": "Sirou Contributors",
   "license": "MIT",
-  "homepage": "https://github.com/axion-js/axion#readme",
+  "homepage": "https://github.com/sirou-js/sirou#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/axion-js/axion.git",
+    "url": "https://github.com/sirou-js/sirou.git",
     "directory": "packages/svelte"
   },
   "bugs": {
-    "url": "https://github.com/axion-js/axion/issues"
+    "url": "https://github.com/sirou-js/sirou/issues"
   },
   "keywords": [
     "routing",
@@ -48,7 +48,7 @@
     "svelte": "^3.0.0 || ^4.0.0 || ^5.0.0"
   },
   "dependencies": {
-    "@axion/core": "^1.0.0"
+    "@sirou/core": "^1.0.0"
   },
   "devDependencies": {
     "@sveltejs/kit": "^2.0.0",

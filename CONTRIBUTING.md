@@ -1,82 +1,81 @@
-# Contributing to Axion
+# Contributing to Sirou
 
-Thank you for your interest in contributing! This guide will help you get set up.
+Thank you for your interest in contributing! This guide will help you get set up and make your first contribution.
 
 ## Monorepo Structure
 
 ```
-axion/
+sirou/
   packages/
-    core/          @axion/core
-    react/         @axion/react
-    next/          @axion/next
-    svelte/        @axion/svelte
-    react-native/  @axion/react-native
-    cli/           @axion/cli
-  docs/
-    docs.md        Full documentation source
+    core/            @sirou/core       — Headless routing engine & Radix Trie
+    react/           @sirou/react      — React hooks, provider, DevTools
+    nextjs/          @sirou/nextjs     — Next.js App Router adapter
+    svelte/          @sirou/svelte     — SvelteKit adapter
+    react-native/    @sirou/react-native — React Navigation bridge
+
 ```
 
 ## Development Setup
 
 ```bash
-# Clone the repo
-git clone https://github.com/axion-js/axion.git
-cd axion
+# 1. Clone the repository
+git clone https://github.com/ElnatanSamuel/sirou.git
+cd sirou
 
-# Install dependencies
+# 2. Install all dependencies (uses npm workspaces)
 npm install
 
-# Build all packages
+# 3. Build all packages
 npm run build
 
-# Run all tests
+# 4. Run the full test suite
 npm run test
+
+# 5. Start the example app
+cd examples/react-basic
+npm run dev
 ```
 
 ## Making Changes
 
-1. **Fork** the repository and create a branch: `git checkout -b feat/my-feature`
-2. **Make your changes** in the relevant `packages/` directory
-3. **Add tests** for any new functionality
-4. **Build** to verify: `npm run build`
-5. **Test** to verify: `npm run test`
-6. **Add a changeset** to describe your change:
+1. **Fork** the repository and create a feature branch:
    ```bash
-   npm run changeset
+   git checkout -b feat/my-awesome-feature
    ```
-7. **Commit** and open a Pull Request
-
-## Changesets
-
-This project uses [Changesets](https://github.com/changesets/changesets) for versioning and changelogs. Every PR that changes package behavior must include a changeset.
-
-```bash
-# Add a changeset (interactive)
-npm run changeset
-
-# This will ask:
-# - Which packages changed?
-# - Is it a patch / minor / major bump?
-# - What's the summary for the changelog?
-```
-
-## Publishing (Maintainers Only)
-
-```bash
-# 1. Version all packages based on pending changesets
-npm run version-packages
-
-# 2. Build and publish to npm
-npm run release
-```
+2. **Make your changes** inside the relevant `packages/` directory.
+3. **Write tests** for any new or changed behaviour.
+4. **Build** to verify everything compiles cleanly:
+   ```bash
+   npm run build
+   ```
+5. **Run tests** to ensure nothing is broken:
+   ```bash
+   npm run test
+   ```
+6. **Commit** with a clear, conventional message and open a Pull Request.
 
 ## Code Style
 
-- TypeScript strict mode is enforced
-- Run `npm run format` before committing (uses Prettier)
-- Run `npm run lint` to check for lint errors
+- TypeScript strict mode is enforced across all packages.
+- Run `npm run format` before committing (uses Prettier).
+- Run `npm run lint` to check for any lint errors.
+- All public APIs must have JSDoc comments.
+
+## Documentation
+
+If your change adds or modifies any public API, update the corresponding file in `docs/`.
+
+## Pull Request Guidelines
+
+- Keep PRs focused on a single concern.
+- Link to any related issues in the PR description.
+- Ensure all CI checks pass before requesting review.
+- The PR title should follow Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:` etc.
 
 ## Reporting Issues
 
-Please use [GitHub Issues](https://github.com/axion-js/axion/issues) to report bugs or request features.
+Please use [GitHub Issues](https://github.com/ElnatanSamuel/sirou/issues) to report bugs or request features.
+
+For security vulnerabilities, do **not** open a public issue — see [SECURITY.md](./SECURITY.md).
+
+For general questions, reach out at [elnatansamuel25@gmail.com](mailto:elnatansamuel25@gmail.com).

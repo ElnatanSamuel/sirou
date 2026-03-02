@@ -1,7 +1,7 @@
-name: axion_flutter
-description: Flutter adapter for Axion routing library. Wraps Navigator 2.0 and generates type-safe routes from JSON schema.
+name: sirou_flutter
+description: Flutter adapter for Sirou routing library. Wraps Navigator 2.0 and generates type-safe routes from JSON schema.
 version: 0.0.1
-homepage: https://github.com/axion/axion
+homepage: https://github.com/sirou/sirou
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

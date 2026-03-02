@@ -1,19 +1,19 @@
 import React, { createContext, useContext, useMemo, ReactNode } from "react";
 import {
-  AxionRouter,
-  AxionRouterCore,
+  SirouRouter,
+  SirouRouterCore,
   RouteConfig,
   InferParams,
   RouteParamConfig,
   RouteGuard,
   DeepLinkGenerator,
-} from "@axion/core";
+} from "@sirou/core";
 import { useNavigation } from "@react-navigation/native";
 import { ReactNativeAdapter, RNNavigation } from "./adapter.js";
 
 const RouterContext = createContext<any>(null);
 
-export interface AxionRouterProviderProps<T extends RouteConfig> {
+export interface SirouRouterProviderProps<T extends RouteConfig> {
   config: T;
   guards?: RouteGuard[];
   children?: ReactNode;
@@ -23,7 +23,7 @@ export interface AxionRouterProviderProps<T extends RouteConfig> {
 /**
  * Helper to generate React Navigation linking config
  */
-export function generateAxionLinking<T extends RouteConfig>(
+export function generateSirouLinking<T extends RouteConfig>(
   config: T,
   prefixes: string[] = [],
 ) {
@@ -32,13 +32,13 @@ export function generateAxionLinking<T extends RouteConfig>(
 }
 
 /**
- * Axion Router Provider for React Native
+ * Sirou Router Provider for React Native
  */
-export function AxionRouterProvider<T extends RouteConfig>({
+export function SirouRouterProvider<T extends RouteConfig>({
   config,
   guards = [],
   children,
-}: AxionRouterProviderProps<T>) {
+}: SirouRouterProviderProps<T>) {
   return (
     <RouterContext.Provider value={{ config, guards }}>
       {children}
@@ -47,13 +47,13 @@ export function AxionRouterProvider<T extends RouteConfig>({
 }
 
 /**
- * Hook to access the type-safe Axion router
+ * Hook to access the type-safe Sirou router
  */
-export function useAxionRouter<T extends RouteConfig>(): AxionRouter<T> {
+export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const context = useContext(RouterContext);
   if (!context) {
     throw new Error(
-      "useAxionRouter must be used within an AxionRouterProvider",
+      "useSirouRouter must be used within an SirouRouterProvider",
     );
   }
 
@@ -64,20 +64,20 @@ export function useAxionRouter<T extends RouteConfig>(): AxionRouter<T> {
     [navigation],
   );
   const router = useMemo(() => {
-    const r = new AxionRouterCore(context.config, adapter);
+    const r = new SirouRouterCore(context.config, adapter);
     if (context.guards) {
       context.guards.forEach((g: RouteGuard) => r.registerGuard(g));
     }
     return r;
   }, [context.config, context.guards, adapter]);
 
-  return router as unknown as AxionRouter<T>;
+  return router as unknown as SirouRouter<T>;
 }
 
 /**
  * Hook to access type-safe route params
  */
-export function useAxionParams<
+export function useSirouParams<
   T extends RouteConfig,
   TRoute extends keyof T,
 >(): InferParams<T[TRoute]["params"]> {

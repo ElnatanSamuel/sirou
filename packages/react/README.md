@@ -1,31 +1,31 @@
-# @axion/react
+# @sirou/react
 
-The React adapter for Axion. Provides a context provider, hooks, components, and DevTools for building type-safe, data-driven React applications.
+The React adapter for Sirou. Provides a context provider, hooks, components, and DevTools for building type-safe, data-driven React applications.
 
 ## Installation
 
 ```bash
-npm install @axion/react @axion/core react-router-dom
+npm install @sirou/react @sirou/core react-router-dom
 ```
 
 ---
 
 ## Setup
 
-Wrap your app with `AxionRouterProvider` inside a `BrowserRouter`:
+Wrap your app with `SirouRouterProvider` inside a `BrowserRouter`:
 
 ```tsx
 // src/main.tsx
 import { BrowserRouter } from "react-router-dom";
-import { AxionRouterProvider } from "@axion/react";
+import { SirouRouterProvider } from "@sirou/react";
 import { routes } from "./routes";
 
 function App() {
   return (
     <BrowserRouter>
-      <AxionRouterProvider config={routes}>
+      <SirouRouterProvider config={routes}>
         <YourApp />
-      </AxionRouterProvider>
+      </SirouRouterProvider>
     </BrowserRouter>
   );
 }
@@ -35,9 +35,9 @@ function App() {
 
 ## API Reference
 
-### `AxionRouterProvider`
+### `SirouRouterProvider`
 
-The context provider that initializes the Axion router and makes it available to all child components.
+The context provider that initializes the Sirou router and makes it available to all child components.
 
 **Props:**
 
@@ -50,15 +50,15 @@ The context provider that initializes the Axion router and makes it available to
 
 ### Hooks
 
-#### `useAxionRouter<T>()`
+#### `useSirouRouter<T>()`
 
 Returns the fully typed router instance. Pass `typeof routes` as the generic to get type-safe navigation.
 
 ```tsx
-import { useAxionRouter } from "@axion/react";
+import { useSirouRouter } from "@sirou/react";
 import { routes } from "./routes";
 
-const router = useAxionRouter<typeof routes>();
+const router = useSirouRouter<typeof routes>();
 
 // TypeScript knows 'user' requires { id: string }
 router.go("user", { id: "abc" });
@@ -74,7 +74,7 @@ const url = router.build("user", { id: "abc" }); // => '/user/abc'
 Returns the typed params for the specified route. Throws if called outside the correct route context.
 
 ```tsx
-import { useRouteParams } from "@axion/react";
+import { useRouteParams } from "@sirou/react";
 import { routes } from "./routes";
 
 // Inside a component rendered at /user/:id
@@ -89,7 +89,7 @@ const { id } = useRouteParams<typeof routes>("user");
 Returns the pre-fetched data from the current route's `loader`. Returns `undefined` while loading.
 
 ```tsx
-import { useRouteData } from "@axion/react";
+import { useRouteData } from "@sirou/react";
 
 type Product = { name: string; price: string };
 
@@ -107,14 +107,14 @@ function ProductPage() {
 
 ---
 
-#### `useAxionRoute()`
+#### `useSirouRoute()`
 
 Returns the `RouteInfo` object for the currently active route, updating reactively on navigation.
 
 ```tsx
-import { useAxionRoute } from "@axion/react";
+import { useSirouRoute } from "@sirou/react";
 
-const route = useAxionRoute();
+const route = useSirouRoute();
 console.log(route?.name); // e.g., 'products.details'
 console.log(route?.params); // e.g., { productId: 'abc' }
 console.log(route?.meta); // e.g., { title: 'Product Details' }
@@ -171,31 +171,31 @@ return (
 
 ### Components
 
-#### `AxionLink`
+#### `SirouLink`
 
 A type-safe link component. TypeScript will error if you pass incorrect params.
 
 ```tsx
-import { AxionLink } from "@axion/react";
+import { SirouLink } from "@sirou/react";
 
-<AxionLink to="user" params={{ id: "abc" }}>
+<SirouLink to="user" params={{ id: "abc" }}>
   View Profile
-</AxionLink>;
+</SirouLink>;
 ```
 
 ---
 
-#### `AxionGuard`
+#### `SirouGuard`
 
 A component that checks guards before rendering its children via `<Outlet />`. Use it in your route configuration.
 
 ```tsx
-import { AxionGuard } from '@axion/react';
+import { SirouGuard } from '@sirou/react';
 
 // In your React Router route config:
 {
   path: '/dashboard',
-  element: <AxionGuard routeName="dashboard" />,
+  element: <SirouGuard routeName="dashboard" />,
   children: [
     { index: true, element: <DashboardPage /> },
   ],
@@ -204,18 +204,18 @@ import { AxionGuard } from '@axion/react';
 
 ---
 
-#### `AxionDevTools`
+#### `SirouDevTools`
 
 A floating panel for real-time debugging of route state. Add it once at the root of your app.
 
 ```tsx
-import { AxionDevTools } from "@axion/react";
+import { SirouDevTools } from "@sirou/react";
 
 function App() {
   return (
     <>
       <YourApp />
-      {process.env.NODE_ENV === "development" && <AxionDevTools />}
+      {process.env.NODE_ENV === "development" && <SirouDevTools />}
     </>
   );
 }

@@ -21,3 +21,6 @@ vitest.config.*
 *.log
 
 examples
+
+.env
+.npmrc

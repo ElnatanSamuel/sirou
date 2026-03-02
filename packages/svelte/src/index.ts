@@ -1,28 +1,28 @@
 import {
-  AxionRouter,
-  AxionRouterCore,
+  SirouRouter,
+  SirouRouterCore,
   RouteConfig,
   RouteGuard,
   matchRoute,
-} from "@axion/core";
+} from "@sirou/core";
 // @ts-ignore
 import { beforeNavigate, goto } from "$app/navigation";
 import { SvelteAdapter } from "./adapter.js";
 
 /**
- * Create Axion Svelte router
+ * Create Sirou Svelte router
  */
-export function createAxionSvelteRouter<T extends RouteConfig>(config: T) {
+export function createSirouSvelteRouter<T extends RouteConfig>(config: T) {
   const adapter = new SvelteAdapter();
   // We cast to unknown first to avoid complex type instantiation issues
   // with the generically typed Adapter interface in strict mode
-  return new AxionRouterCore(config, adapter) as unknown as AxionRouter<T>;
+  return new SirouRouterCore(config, adapter) as unknown as SirouRouter<T>;
 }
 
 /**
- * Setup Axion guards with SvelteKit's beforeNavigate
+ * Setup Sirou guards with SvelteKit's beforeNavigate
  */
-export function setupAxionGuards<T extends RouteConfig>(
+export function setupSirouGuards<T extends RouteConfig>(
   config: T,
   guards: RouteGuard[],
 ) {
@@ -49,7 +49,7 @@ export function setupAxionGuards<T extends RouteConfig>(
       //    BUT we need to avoid infinite loop.
 
       // Better Strategy for Client-Side Routing:
-      // User calls router.go(). AxionCore checks guards BEFORE calling adapter.navigate.
+      // User calls router.go(). SirouCore checks guards BEFORE calling adapter.navigate.
       // So programmatic navigation is safe.
 
       // The issue is standard links <a href="/protected">.
@@ -93,13 +93,13 @@ export function setupAxionGuards<T extends RouteConfig>(
       // But since we already checked guards, maybe we can flag it?
       // But beforeNavigate is global.
 
-      // Ideally, Axion users use <AxionLink> or router.go().
+      // Ideally, Sirou users use <SirouLink> or router.go().
       // If they use <a>, they get this behavior.
 
-      // Actually, if we use router.go, Axion checks guards FIRST.
+      // Actually, if we use router.go, Sirou checks guards FIRST.
       // Then adapter calls goto().
       // This triggers beforeNavigate.
-      // We need to distinguish "Axion-approved navigation" vs "Raw link click".
+      // We need to distinguish "Sirou-approved navigation" vs "Raw link click".
 
       // If router.go was used, we verified guards.
       // But beforeNavigate doesn't know that.
@@ -107,7 +107,7 @@ export function setupAxionGuards<T extends RouteConfig>(
       // Simplification for Phase 5:
       // We implement `beforeNavigate` logic primarily for <a> tags.
       // We need a mechanism to skip checks if it's a "verified" navigation?
-      // Or we just accept the double-check (Axion Core checks, then Adapter navigates, then beforeNavigate checks AGAIN).
+      // Or we just accept the double-check (Sirou Core checks, then Adapter navigates, then beforeNavigate checks AGAIN).
       // Double check is safe but inefficient.
 
       // For now, validation implementation:

@@ -1,46 +1,46 @@
 // AUTO-GENERATED - DO NOT EDIT
 
-import 'package:axion_flutter/axion_flutter.dart';
+import 'package:sirou_flutter/sirou_flutter.dart';
 
-class AxionRoutes {
-  static const home = AxionRoute(
+class SirouRoutes {
+  static const home = SirouRoute(
     name: 'home',
     path: '/',
     params: [],
   );
 
-  static const profile = AxionRoute(
+  static const profile = SirouRoute(
     name: 'profile',
     path: '/user/:id',
     params: [
-      AxionParam(name: 'id', type: AxionParamType.string, optional: false),
+      SirouParam(name: 'id', type: SirouParamType.string, optional: false),
     ],
   );
 
-  static const settings = AxionRoute(
+  static const settings = SirouRoute(
     name: 'settings',
     path: '/settings',
     params: [],
   );
 
-  static const account = AxionRoute(
+  static const account = SirouRoute(
     name: 'account',
     path: '/settings/account',
     params: [],
   );
 
-  static const security = AxionRoute(
+  static const security = SirouRoute(
     name: 'security',
     path: '/settings/security',
     params: [],
   );
 
-  static const post = AxionRoute(
+  static const post = SirouRoute(
     name: 'post',
     path: '/post/:postId/comments/:commentId',
     params: [
-      AxionParam(name: 'postId', type: AxionParamType.number, optional: false),
-      AxionParam(name: 'commentId', type: AxionParamType.number, optional: false),
+      SirouParam(name: 'postId', type: SirouParamType.number, optional: false),
+      SirouParam(name: 'commentId', type: SirouParamType.number, optional: false),
     ],
   );
 

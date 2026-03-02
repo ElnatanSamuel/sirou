@@ -1,16 +1,16 @@
 import {
-  AxionAdapter,
+  SirouAdapter,
   Location,
   LocationListener,
   NavigationOptions,
   Unsubscribe,
-} from "@axion/core";
+} from "@sirou/core";
 import { NavigateFunction, Location as RRLocation } from "react-router-dom";
 
 /**
- * React adapter for Axion that wraps React Router
+ * React adapter for Sirou that wraps React Router
  */
-export class ReactAdapter implements AxionAdapter {
+export class ReactAdapter implements SirouAdapter {
   private navigateFn: NavigateFunction;
   private location: RRLocation;
   private listeners: Set<LocationListener> = new Set();
@@ -34,13 +34,13 @@ export class ReactAdapter implements AxionAdapter {
       oldLocation.search !== location.search ||
       oldLocation.hash !== location.hash
     ) {
-      const axionLocation: Location = {
+      const sirouLocation: Location = {
         pathname: location.pathname,
         search: location.search,
         hash: location.hash,
         state: location.state,
       };
-      this.listeners.forEach((l) => l(axionLocation));
+      this.listeners.forEach((l) => l(sirouLocation));
     }
   }
 

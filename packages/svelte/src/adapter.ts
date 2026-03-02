@@ -1,10 +1,10 @@
 import {
-  AxionAdapter,
+  SirouAdapter,
   NavigationOptions,
   Location,
   LocationListener,
   Unsubscribe,
-} from "@axion/core";
+} from "@sirou/core";
 // @ts-ignore
 import { goto } from "$app/navigation";
 // @ts-ignore
@@ -14,7 +14,7 @@ import { get } from "svelte/store";
 /**
  * Svelte adapter implementation using SvelteKit
  */
-export class SvelteAdapter implements AxionAdapter {
+export class SvelteAdapter implements SirouAdapter {
   async navigate(
     url: string,
     options?: NavigationOptions,
@@ -51,7 +51,7 @@ export class SvelteAdapter implements AxionAdapter {
 
   getCurrentLocation(): Location {
     // During SSR, we might need a way to inject specific location if $app/stores isn't available
-    // but typically Axion is used in components where $app/stores works.
+    // but typically Sirou is used in components where $app/stores works.
     let pathname = "/";
     let search = "";
     let hash = "";

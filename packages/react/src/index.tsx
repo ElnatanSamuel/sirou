@@ -15,8 +15,8 @@ import {
   To,
 } from "react-router-dom";
 import {
-  AxionRouter,
-  AxionRouterCore,
+  SirouRouter,
+  SirouRouterCore,
   RouteConfig,
   InferParams,
   RouteParamConfig,
@@ -24,37 +24,37 @@ import {
   RouteGuard,
   GuardResult,
   RouteInfo,
-} from "@axion/core";
+} from "@sirou/core";
 import { ReactAdapter } from "./adapter.js";
 
 const RouterContext = createContext<{
-  router: AxionRouter<any>;
+  router: SirouRouter<any>;
   adapter: ReactAdapter;
 } | null>(null);
 
-export interface AxionRouterProviderProps<T extends RouteConfig> {
+export interface SirouRouterProviderProps<T extends RouteConfig> {
   config: T;
   guards?: RouteGuard[];
   children?: ReactNode;
 }
 
 /**
- * Axion Router Provider for React apps using React Router
+ * Sirou Router Provider for React apps using React Router
  */
-export function AxionRouterProvider<T extends RouteConfig>({
+export function SirouRouterProvider<T extends RouteConfig>({
   config,
   guards = [],
   children,
-}: AxionRouterProviderProps<T>) {
+}: SirouRouterProviderProps<T>) {
   const navigate = useNavigate();
   const location = useLocation();
 
   // Create stable adapter and router instances
   const { adapter, router } = useMemo(() => {
     const adp = new ReactAdapter(navigate, location);
-    const r = new AxionRouterCore(config, adp);
+    const r = new SirouRouterCore(config, adp);
     guards.forEach((g) => r.registerGuard(g));
-    return { adapter: adp, router: r as unknown as AxionRouter<T> };
+    return { adapter: adp, router: r as unknown as SirouRouter<T> };
   }, [config]); // Only recreate if config changes
 
   // Update the adapter reactively when React Router state changes
@@ -70,13 +70,13 @@ export function AxionRouterProvider<T extends RouteConfig>({
 }
 
 /**
- * Hook to access the type-safe Axion router
+ * Hook to access the type-safe Sirou router
  */
-export function useAxionRouter<T extends RouteConfig>(): AxionRouter<T> {
+export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const context = useContext(RouterContext);
   if (!context) {
     throw new Error(
-      "useAxionRouter must be used within an AxionRouterProvider",
+      "useSirouRouter must be used within an SirouRouterProvider",
     );
   }
   return context.router;
@@ -101,9 +101,9 @@ export function useRouteParams<
 }
 
 /**
- * Type-safe Link component for React Axion apps
+ * Type-safe Link component for React Sirou apps
  */
-export function AxionLink<T extends RouteConfig, TRoute extends keyof T>({
+export function SirouLink<T extends RouteConfig, TRoute extends keyof T>({
   to,
   params,
   children,
@@ -116,7 +116,7 @@ export function AxionLink<T extends RouteConfig, TRoute extends keyof T>({
   children: ReactNode;
   [key: string]: any;
 }) {
-  const router = useAxionRouter<T>();
+  const router = useSirouRouter<T>();
   const href = (router as any).build(to as any, params as any);
 
   return (
@@ -129,14 +129,14 @@ export function AxionLink<T extends RouteConfig, TRoute extends keyof T>({
 /**
  * Route Guard Wrapper to be used within React Router's route configuration
  */
-export function AxionGuard({
+export function SirouGuard({
   routeName,
   params,
 }: {
   routeName: string;
   params?: any;
 }) {
-  const router = useAxionRouter();
+  const router = useSirouRouter();
   const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -179,7 +179,7 @@ export function useRouteAnalytics(
   callback: (info: RouteInfo) => void,
   deps: any[] = [],
 ) {
-  const router = useAxionRouter();
+  const router = useSirouRouter();
 
   useEffect(() => {
     const unsubscribe = router.subscribe(() => {
@@ -203,7 +203,7 @@ export function useRouteAnalytics(
  * Hook to automatically update document title based on route metadata
  */
 export function useRouteTitle(fallback?: string) {
-  const router = useAxionRouter();
+  const router = useSirouRouter();
 
   useEffect(() => {
     const unsubscribe = router.subscribe(() => {
@@ -231,7 +231,7 @@ export function useRouteTitle(fallback?: string) {
  * Hook to generate breadcrumbs for the current route
  */
 export function useBreadcrumbs() {
-  const router = useAxionRouter();
+  const router = useSirouRouter();
   const location = useLocation();
 
   return useMemo(() => {
@@ -263,16 +263,16 @@ export function useBreadcrumbs() {
  * Hook to access pre-fetched route data
  */
 export function useRouteData<T = any>(): T | undefined {
-  const router = useAxionRouter();
-  const route = useAxionRoute();
+  const router = useSirouRouter();
+  const route = useSirouRoute();
   return route ? router.getLoaderData(route.name) : undefined;
 }
 
 /**
  * Hook to get the current route information
  */
-export function useAxionRoute(): RouteInfo | null {
-  const router = useAxionRouter();
+export function useSirouRoute(): RouteInfo | null {
+  const router = useSirouRouter();
   const [current, setCurrent] = useState<RouteInfo | null>(router.current());
 
   useEffect(() => {
@@ -286,11 +286,11 @@ export function useAxionRoute(): RouteInfo | null {
 }
 
 /**
- * DevTools Pro component for premium visual debugging of Axion routes
+ * DevTools Pro component for premium visual debugging of Sirou routes
  */
-export function AxionDevTools() {
-  const router = useAxionRouter();
-  const route = useAxionRoute();
+export function SirouDevTools() {
+  const router = useSirouRouter();
+  const route = useSirouRoute();
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<
     "overview" | "history" | "params" | "meta"
@@ -308,7 +308,7 @@ export function AxionDevTools() {
   if (!isOpen) {
     return (
       <button
-        id="axion-devtools-trigger"
+        id="sirou-devtools-trigger"
         onClick={() => setIsOpen(true)}
         style={{
           position: "fixed",
@@ -345,7 +345,7 @@ export function AxionDevTools() {
           <polyline points="16 18 22 12 16 6"></polyline>
           <polyline points="8 6 2 12 8 18"></polyline>
         </svg>
-        Axion DevTools
+        Sirou DevTools
       </button>
     );
   }
@@ -379,7 +379,7 @@ export function AxionDevTools() {
 
   return (
     <div
-      id="axion-devtools-drawer"
+      id="sirou-devtools-drawer"
       style={{
         position: "fixed",
         top: "20px",
@@ -429,7 +429,7 @@ export function AxionDevTools() {
               letterSpacing: "-0.025em",
             }}
           >
-            AXION{" "}
+            SIROU{" "}
             <span style={{ color: "#818cf8", fontWeight: "400" }}>PRO</span>
           </h2>
         </div>
@@ -508,7 +508,7 @@ export function AxionDevTools() {
                   lineHeight: "1.5",
                 }}
               >
-                Tip: Axion automatically optimizes your route matching using a
+                Tip: Sirou automatically optimizes your route matching using a
                 high-performance Trie.
               </p>
             </div>
@@ -598,7 +598,7 @@ export function AxionDevTools() {
           background: "rgba(0,0,0,0.1)",
         }}
       >
-        Axion Universal Router v1.0.0
+        Sirou Universal Router v1.0.0
       </div>
     </div>
   );

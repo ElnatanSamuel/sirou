@@ -4,32 +4,32 @@ import React, { createContext, useContext, useMemo, ReactNode } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
-  AxionRouter,
-  AxionRouterCore,
+  SirouRouter,
+  SirouRouterCore,
   RouteConfig,
   InferParams,
   RouteParamConfig,
   RouteGuard,
   RouteInfo,
-} from "@axion/core";
+} from "@sirou/core";
 import { NextAdapter } from "./adapter.js";
 
 const RouterContext = createContext<any>(null);
 
-export interface AxionRouterProviderProps<T extends RouteConfig> {
+export interface SirouRouterProviderProps<T extends RouteConfig> {
   config: T;
   guards?: RouteGuard[];
   children?: ReactNode;
 }
 
 /**
- * Axion Router Provider for Next.js (App Router)
+ * Sirou Router Provider for Next.js (App Router)
  */
-export function AxionRouterProvider<T extends RouteConfig>({
+export function SirouRouterProvider<T extends RouteConfig>({
   config,
   guards = [],
   children,
-}: AxionRouterProviderProps<T>) {
+}: SirouRouterProviderProps<T>) {
   return (
     <RouterContext.Provider value={{ config, guards }}>
       {children}
@@ -38,13 +38,13 @@ export function AxionRouterProvider<T extends RouteConfig>({
 }
 
 /**
- * Hook to access the type-safe Axion router in client components
+ * Hook to access the type-safe Sirou router in client components
  */
-export function useAxionRouter<T extends RouteConfig>(): AxionRouter<T> {
+export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const context = useContext(RouterContext);
   if (!context) {
     throw new Error(
-      "useAxionRouter must be used within an AxionRouterProvider",
+      "useSirouRouter must be used within an SirouRouterProvider",
     );
   }
 
@@ -56,20 +56,20 @@ export function useAxionRouter<T extends RouteConfig>(): AxionRouter<T> {
     [nextRouter, pathname],
   );
   const router = useMemo(() => {
-    const r = new AxionRouterCore(context.config, adapter);
+    const r = new SirouRouterCore(context.config, adapter);
     if (context.guards) {
       context.guards.forEach((g: RouteGuard) => r.registerGuard(g));
     }
     return r;
   }, [context.config, context.guards, adapter]);
 
-  return router as unknown as AxionRouter<T>;
+  return router as unknown as SirouRouter<T>;
 }
 
 /**
  * Hook to access type-safe route params in client components
  */
-export function useAxionParams<
+export function useSirouParams<
   T extends RouteConfig,
   TRoute extends keyof T,
 >(): InferParams<T[TRoute]["params"]> {
@@ -86,9 +86,9 @@ export function useAxionParams<
 }
 
 /**
- * Type-safe Link component for Next.js Axion apps
+ * Type-safe Link component for Next.js Sirou apps
  */
-export function AxionLink<T extends RouteConfig, TRoute extends keyof T>({
+export function SirouLink<T extends RouteConfig, TRoute extends keyof T>({
   to,
   params,
   children,
@@ -105,7 +105,7 @@ export function AxionLink<T extends RouteConfig, TRoute extends keyof T>({
   className?: string;
   [key: string]: any;
 }) {
-  const router = useAxionRouter<T>();
+  const router = useSirouRouter<T>();
   const href = (router as any).build(to as any, params as any);
 
   return (

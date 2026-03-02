@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@axion/core": path.resolve(__dirname, "../core/dist/index.mjs"),
+      "@sirou/core": path.resolve(__dirname, "../core/dist/index.mjs"),
     },
   },
   test: {

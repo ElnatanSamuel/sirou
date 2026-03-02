@@ -1,10 +1,10 @@
 import {
-  AxionAdapter,
+  SirouAdapter,
   NavigationOptions,
   Location,
   LocationListener,
   Unsubscribe,
-} from "@axion/core";
+} from "@sirou/core";
 
 /**
  * React Native Navigation type (subset of @react-navigation/native)
@@ -21,7 +21,7 @@ export interface RNNavigation {
 /**
  * React Native adapter implementation
  */
-export class ReactNativeAdapter implements AxionAdapter {
+export class ReactNativeAdapter implements SirouAdapter {
   private navigation: RNNavigation;
 
   constructor(navigation: RNNavigation) {

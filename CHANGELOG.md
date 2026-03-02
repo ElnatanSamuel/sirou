@@ -1,63 +1,96 @@
 # Changelog
 
-All notable changes to Axion packages are documented here.
+All notable changes to the Sirou packages are documented here.
 
-This project adheres to [Semantic Versioning](https://semver.org/) and uses [Changesets](https://github.com/changesets/changesets) for automated changelog generation.
+This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
-## 1.0.0 — Initial Release (2024)
+## [1.2.0] — 2026-03-01
 
-### @axion/core
+### @sirou/docs-formatter
+
+- ✨ **Changelog Component** — New `<Changelog />` component for rendering version history with typed badges (`New`, `Improved`, `Fixed`, `Breaking`).
+- ✨ **Mermaid Diagrams** — Full support for `mermaid` code block rendering via the `<Mermaid />` component.
+- 🔧 **Sidebar Redesign** — Replaced search bar with an `npm install` button; added serif Changelog header.
+- 🔧 **RightNav** — Right-side table of contents is now hidden on the Changelog page for a cleaner read.
+- 📝 **Total Documentation Overhaul** — All pages in `docs/` rewritten in a professional, visual-heavy style inspired by Better Auth, with Mermaid diagrams throughout.
+
+### Documentation Structure
+
+- `docs/getting-started/` — Introduction, Installation, Quick Start, Comparison
+- `docs/core/` — Radix Trie, Navigation Lifecycle, Headless Engine, Logic Guards, Data Loaders
+- `docs/adapters/` — React, Next.js, React Native, Svelte
+- `docs/changelog.md` — New dedicated Changelog page
+
+---
+
+## [1.1.0] — 2026-02-25
+
+### @sirou/core
+
+- ✨ **Data Loaders** — Integrated `loaders` key in `defineRoutes()` for pre-fetching data before navigation commits.
+- ✨ **Wildcard Routes** — Full `*` wildcard/catch-all route support in the Radix Trie with priority matching.
+- 🔧 **Trie Optimization** — Improved matching performance for deeply nested route trees.
+
+### @sirou/react
+
+- ✨ **`useRouteData()`** — Hook to access pre-fetched loader data within components.
+- ✨ **`SirouDevTools`** — Real-time route debugging panel with route state and guard trace.
+- 🔧 **`useBreadcrumbs()`** — Automatic breadcrumb generation from route hierarchy.
+- 🔧 **`useRouteTitle()`** — Automatic `document.title` sync on route changes.
+
+### @sirou/nextjs
+
+- ✨ **App Router Support** — Full integration with Next.js 14+ App Router.
+- ✨ **Middleware Bridge** — `createSirouMiddleware()` for running guards at the Edge.
+- ✨ **`buildUrl()` server-safe** — Generate typed URLs in Server Components and Actions.
+
+### @sirou/svelte
+
+- ✨ **Reactive Stores** — `$router`, `$params`, and `$page` stores for seamless Svelte reactivity.
+- ✨ **SvelteKit Integration** — Drop-in support for SvelteKit page transitions and layouts.
+
+### @sirou/react-native
+
+- ✨ **React Navigation Bridge** — `createSirouNativeRouter()` backed by React Navigation v6.
+- ✨ **Deep Linking** — `generateDeepLinkConfig()` maps your schema to native deep links automatically.
+
+---
+
+## [1.0.0] — 2026-01-15
+
+### @sirou/core
 
 - ✨ `defineRoutes()` with full TypeScript inference
 - ✨ Radix Trie matcher with O(log n) performance
-- ✨ Async guard system with redirect support
-- ✨ Data Loaders — fetch data before navigation commits
-- ✨ Wildcard / 404 route support with priority matching
+- ✨ Async guard system (`execute` + `redirect` support)
+- ✨ `URLBuilder` for programmatic, type-safe URL generation
 - ✨ `SchemaValidator` for runtime config validation
 - ✨ `JSONExporter` for cross-platform schema export
-- ✨ `URLBuilder` for programmatic URL generation
 
-### @axion/react
+### @sirou/react
 
-- ✨ `AxionRouterProvider` context provider
-- ✨ `useAxionRouter()` — typed router instance
+- ✨ `SirouProvider` context provider
+- ✨ `useSirouRouter()` — typed router instance
 - ✨ `useRouteParams()` — typed route params
-- ✨ `useRouteData()` — access pre-fetched loader data
-- ✨ `useAxionRoute()` — reactive current route info
-- ✨ `useRouteTitle()` — automatic document.title sync
-- ✨ `useRouteAnalytics()` — route change tracking
-- ✨ `useBreadcrumbs()` — automatic breadcrumb generation
-- ✨ `AxionLink` — type-safe link component
-- ✨ `AxionGuard` — guard-aware outlet component
-- ✨ `AxionDevTools` — real-time route debugging panel
+- ✨ `useSirouRoute()` — reactive current route info
+- ✨ `useRouteAnalytics()` — route change tracking hook
+- ✨ `SirouLink` — type-safe link component
+- ✨ `SirouGuard` — guard-aware outlet component
 
-### @axion/next
+### @sirou/nextjs
 
-- ✨ `AxionNextProvider` for App Router
-- ✨ `useAxionNextRouter()` hook
-- ✨ `buildUrl()` server-safe URL builder
-- ✨ `createAxionMiddleware()` for edge guard execution
-- ✨ `AxionLink` with `next/link` prefetching
+- ✨ `SirouNextProvider` for App Router
+- ✨ `useSirouNextRouter()` hook
 
-### @axion/svelte
+### @sirou/svelte
 
-- ✨ `createAxionSvelteRouter()` backed by SvelteKit
-- ✨ `setupAxionGuards()` for guard registration
-- ✨ `useAxionSvelteRoute()` reactive store
+- ✨ `createSirouSvelteRouter()` backed by SvelteKit
+- ✨ `setupSirouGuards()` for guard registration
 
-### @axion/react-native
+### @sirou/react-native
 
-- ✨ `createAxionNativeRouter()` backed by React Navigation
-- ✨ `AxionNativeProvider` context
-- ✨ `useAxionNativeRouter()` hook
-- ✨ `useAxionParams()` typed params hook
-- ✨ `generateDeepLinkConfig()` automatic deep link setup
-
-### @axion/cli
-
-- ✨ `axion init` — scaffold starter routes.ts
-- ✨ `axion validate` — schema validation
-- ✨ `axion export` — JSON schema export
-- ✨ `axion docs` — interactive HTML route portal generator
+- ✨ `createSirouNativeRouter()` backed by React Navigation
+- ✨ `SirouNativeProvider` context
+- ✨ `useSirouParams()` typed params hook
