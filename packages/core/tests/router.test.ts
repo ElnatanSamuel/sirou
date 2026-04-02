@@ -53,6 +53,11 @@ describe("Sirou Router Core", () => {
     const adapter = createMockAdapter();
     const router = createRouter(routes, adapter);
 
+    router.registerGuard({
+      name: "auth",
+      execute: async () => ({ allowed: true }),
+    });
+
     await router.go("home");
     expect(adapter.navigate).toHaveBeenCalledWith(
       "/",

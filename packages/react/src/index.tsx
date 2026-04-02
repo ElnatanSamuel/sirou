@@ -106,6 +106,11 @@ export function useRouteParams<
 }
 
 /**
+ * Alias for `useRouteParams` — matches the React Native adapter's API surface.
+ */
+export const useSirouParams = useRouteParams;
+
+/**
  * Type-safe Link component for React Sirou apps
  */
 export function SirouLink<T extends RouteConfig, TRoute extends keyof T>({
@@ -132,7 +137,11 @@ export function SirouLink<T extends RouteConfig, TRoute extends keyof T>({
 }
 
 /**
- * Route Guard Wrapper to be used within React Router's route configuration
+ * Route Guard Wrapper to be used within React Router's route configuration.
+ *
+ * When a guard blocks navigation and provides a redirect URL, this component
+ * uses the internal `goUrl` helper directly to avoid running guards a second
+ * time (which `router.replace()` would do and could throw).
  */
 export function SirouGuard({
   routeName,
@@ -148,7 +157,7 @@ export function SirouGuard({
     let active = true;
 
     const check = async () => {
-      const result = await (router as any).checkGuards(
+      const result: GuardResult = await (router as any).checkGuards(
         routeName as any,
         params,
       );
@@ -157,8 +166,9 @@ export function SirouGuard({
 
       if (!result.allowed) {
         setAllowed(false);
-        if (result.redirect) {
-          router.replace(result.redirect as any);
+        if (!result.allowed && result.redirect) {
+          // Use internal goUrl to bypass guard re-execution during the redirect.
+          (router as any).goUrl(result.redirect, true);
         }
       } else {
         setAllowed(true);
@@ -171,7 +181,7 @@ export function SirouGuard({
     };
   }, [routeName, params, router]);
 
-  if (allowed === null) return null; // Or a loading spinner
+  if (allowed === null) return null; // Loading state
   if (!allowed) return null;
 
   return <Outlet />;
@@ -426,7 +436,7 @@ export function SirouDevTools() {
               boxShadow: "0 0 10px #4ade80",
             }}
           ></div>
-          <h2
+          <h3
             style={{
               margin: 0,
               fontSize: "16px",
@@ -434,26 +444,24 @@ export function SirouDevTools() {
               letterSpacing: "-0.025em",
             }}
           >
-            SIROU{" "}
-            <span style={{ color: "#818cf8", fontWeight: "400" }}>PRO</span>
-          </h2>
+            Sirou Debugger
+          </h3>
         </div>
         <button
           onClick={() => setIsOpen(false)}
           style={{
             background: "rgba(255,255,255,0.05)",
-            border: "none",
+            border: "1px solid rgba(255,255,255,0.1)",
             color: "#94a3b8",
+            padding: "6px 12px",
+            borderRadius: "6px",
+            fontSize: "11px",
+            fontWeight: "600",
             cursor: "pointer",
-            width: "28px",
-            height: "28px",
-            borderRadius: "8px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            transition: "all 0.2s ease",
           }}
         >
-          &times;
+          Close
         </button>
       </div>
 
@@ -612,7 +620,7 @@ export function SirouDevTools() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h3
+      <h4
         style={{
           fontSize: "11px",
           textTransform: "uppercase",
@@ -623,7 +631,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         }}
       >
         {title}
-      </h3>
+      </h4>
       <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
         {children}
       </div>

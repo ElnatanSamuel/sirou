@@ -20,7 +20,20 @@ export function createSirouSvelteRouter<T extends RouteConfig>(config: T) {
 }
 
 /**
- * Setup Sirou guards with SvelteKit's beforeNavigate
+ * A flag to prevent infinite loops when `beforeNavigate` is re-triggered
+ * after Sirou calls `goto()` following a successful guard check.
+ */
+let _sirouNavigating = false;
+
+/**
+ * Setup Sirou guards with SvelteKit's beforeNavigate.
+ *
+ * This intercepts ALL navigations (including raw <a> tag clicks) and runs
+ * any guards defined on the matching route.
+ *
+ * For programmatic navigation via `router.go()`, guards are checked *before*
+ * the adapter calls `goto()`, so `beforeNavigate` will see `_sirouNavigating = true`
+ * and skip the async guard re-check.
  */
 export function setupSirouGuards<T extends RouteConfig>(
   config: T,
@@ -32,96 +45,45 @@ export function setupSirouGuards<T extends RouteConfig>(
     async ({ to, cancel }: { to: { url: URL } | null; cancel: () => void }) => {
       if (!to) return;
 
+      // If this navigation was initiated by Sirou after a successful guard
+      // check, skip re-checking to prevent an infinite loop.
+      if (_sirouNavigating) {
+        _sirouNavigating = false;
+        return;
+      }
+
       const match = matchRoute(config, to.url.pathname);
       if (!match || !match.route.guards || match.route.guards.length === 0) {
         return;
       }
 
-      // We can't pause navigation in beforeNavigate, it's synchronous cancellation.
-      // If guards are async, we might need to cancel, check, and then re-navigate.
-      // However, beforeNavigate DOES NOT support async blocking.
-      // It only supports synchronous cancel().
-
-      // STRATEGY:
-      // 1. Cancel navigation immediately if it's a guarded route we haven't verified.
-      // 2. Run guards.
-      // 3. If allowed, simple goto(to.url) again?
-      //    BUT we need to avoid infinite loop.
-
-      // Better Strategy for Client-Side Routing:
-      // User calls router.go(). SirouCore checks guards BEFORE calling adapter.navigate.
-      // So programmatic navigation is safe.
-
-      // The issue is standard links <a href="/protected">.
-      // SvelteKit intercepts these.
-
-      // If we want to support <a> tags, we MUST use beforeNavigate.
-      // Since we can't block async, we must optimistically cancel allow?
-      // No, we cancel, run check, then goto if allowed.
-
+      // Cancel the raw navigation. We'll re-issue it via goto() after guards pass.
       cancel();
 
       const routeDef = match.route;
 
-      // Run guards
-      if (routeDef.guards) {
-        for (const guardName of routeDef.guards) {
-          const guard = guardMap.get(guardName);
-          if (!guard) continue;
+      for (const guardName of routeDef.guards!) {
+        const guard = guardMap.get(guardName);
+        if (!guard) continue;
 
-          const result = await guard.execute({
-            route: to.url.pathname,
-            params: match.params,
-            meta: routeDef.meta,
-          });
+        const result = await guard.execute({
+          route: to.url.pathname,
+          params: match.params,
+          meta: routeDef.meta,
+        });
 
-          if (!result.allowed) {
-            if (result.redirect) {
-              await goto(result.redirect);
-            }
-            return; // Blocked
+        if (!result.allowed) {
+          // Guard blocked. Redirect if specified.
+          if (result.redirect) {
+            await goto(result.redirect);
           }
+          return;
         }
       }
 
-      // If all guards passed, we re-navigate to the target.
-      // We need to bypass this hook or valid it?
-      // How to avoid loop?
-      // SvelteKit doesn't pass "custom state" easily in <a> clicks to beforeNavigate.
-
-      // Hack: We assume if we are calling goto() from here, it triggers beforeNavigate again.
-      // But since we already checked guards, maybe we can flag it?
-      // But beforeNavigate is global.
-
-      // Ideally, Sirou users use <SirouLink> or router.go().
-      // If they use <a>, they get this behavior.
-
-      // Actually, if we use router.go, Sirou checks guards FIRST.
-      // Then adapter calls goto().
-      // This triggers beforeNavigate.
-      // We need to distinguish "Sirou-approved navigation" vs "Raw link click".
-
-      // If router.go was used, we verified guards.
-      // But beforeNavigate doesn't know that.
-
-      // Simplification for Phase 5:
-      // We implement `beforeNavigate` logic primarily for <a> tags.
-      // We need a mechanism to skip checks if it's a "verified" navigation?
-      // Or we just accept the double-check (Sirou Core checks, then Adapter navigates, then beforeNavigate checks AGAIN).
-      // Double check is safe but inefficient.
-
-      // For now, validation implementation:
-      // We will perform the check.
-
-      // Re-navigation loop prevention:
-      // If we cancel and then goto(), it triggers beforeNavigate again.
-      // We need a way to detect "we just checked this".
-      //
-      // Since this is complex to solve perfectly without a global "isNavigating" state,
-      // we will implement the guard check.
-      // Users should rely on router.go() for best experience,
-      // but this protects <a> tags.
-
+      // All guards passed — re-navigate, signalling Sirou owns this navigation
+      // so the loop guard above skips the check.
+      _sirouNavigating = true;
       await goto(to.url, { replaceState: false });
     },
   );

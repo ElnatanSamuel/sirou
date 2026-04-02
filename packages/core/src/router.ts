@@ -106,7 +106,9 @@ export class SirouRouterCore<TConfig extends RouteConfig> {
         : this.go(match.name, match.params);
     }
     // External or unhandled URL - pass directly to adapter
-    return replace ? this.adapter.replace(url) : this.adapter.navigate(url);
+    return replace
+      ? this.adapter.replace(url, undefined, undefined, undefined)
+      : this.adapter.navigate(url, undefined, undefined, undefined);
   }
 
   private flattenAndInsert(

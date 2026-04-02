@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useMemo, ReactNode } from "react";
+import React, {
+  createContext,
+  useContext,
+  useMemo,
+  useRef,
+  useEffect,
+  ReactNode,
+} from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -38,7 +45,10 @@ export function SirouRouterProvider<T extends RouteConfig>({
 }
 
 /**
- * Hook to access the type-safe Sirou router in client components
+ * Hook to access the type-safe Sirou router in client components.
+ *
+ * A stable router instance is kept in a ref so guards registered after the
+ * first render are preserved across re-renders caused by pathname changes.
  */
 export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const context = useContext(RouterContext);
@@ -51,19 +61,39 @@ export function useSirouRouter<T extends RouteConfig>(): SirouRouter<T> {
   const nextRouter = useRouter();
   const pathname = usePathname();
 
+  // Create the adapter every time pathname changes — adapter is cheap.
   const adapter = useMemo(
     () => new NextAdapter(nextRouter, pathname),
     [nextRouter, pathname],
   );
-  const router = useMemo(() => {
-    const r = new SirouRouterCore(context.config, adapter);
-    if (context.guards) {
-      context.guards.forEach((g: RouteGuard) => r.registerGuard(g));
-    }
-    return r;
-  }, [context.config, context.guards, adapter]);
 
-  return router as unknown as SirouRouter<T>;
+  // Keep a stable router reference in a ref so it survives re-renders.
+  const routerRef = useRef<SirouRouterCore<T> | null>(null);
+
+  if (!routerRef.current) {
+    routerRef.current = new SirouRouterCore<T>(
+      context.config,
+      adapter,
+      context.guards ?? [],
+    );
+  }
+
+  // When pathname changes, update the adapter reference inside the stable router.
+  // SirouRouterCore reads adapter.getCurrentLocation() on each call, so we just
+  // need to keep the adapter's internal pathname current.
+  // The cleanest way: replace the private adapter reference.
+  useEffect(() => {
+    // Access the private adapter field via bracket notation.
+    (routerRef.current as any).adapter = adapter;
+  }, [adapter]);
+
+  // Initialize once (guards initial route on first mount).
+  useEffect(() => {
+    routerRef.current?.initialize();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return routerRef.current as unknown as SirouRouter<T>;
 }
 
 /**

@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@sirou/core": path.resolve(__dirname, "../core/dist/index.mjs"),
+      "@sirou/core": path.resolve(__dirname, "../core/src/index.ts"),
     },
   },
   test: {

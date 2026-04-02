@@ -120,10 +120,10 @@ describe("React Advanced Features", () => {
     const trigger = screen.getByRole("button", { name: /sirou devtools/i });
     await user.click(trigger);
 
-    expect(screen.getByText("Sirou DevTools")).toBeInTheDocument();
+    expect(screen.getByText("Sirou Debugger")).toBeInTheDocument();
     expect(screen.getByText("home")).toBeInTheDocument();
 
-    const close = screen.getByText("×");
+    const close = screen.getByText("Close");
     await user.click(close);
 
     expect(screen.queryByText("home")).not.toBeInTheDocument();
